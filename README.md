@@ -37,3 +37,7 @@ Prototipo de conversación con datos ficticios. La vista de n8n anima una ejecuc
 | Eduardo · ivanzambranod | Entrevista, evidencia e impacto |
 | Jandony · JdesaG | Flujo de n8n, integración y pruebas |
 | Cristian · CrisIntriago | Coordinación del equipo, pitch y registro de entrega |
+
+## Probar la simulación
+
+Descarga el repositorio y abre [la demo de proyección](track2/proyeccion/demo-en-vivo.html) con un navegador. Pulsa **Empezar** y avanza con la flecha derecha. El chat y el recorrido simulado de n8n se muestran en paralelo. Consulta el [plan de commits del equipo](docs/plan-de-commits.md) para ver los hitos de implementación.
