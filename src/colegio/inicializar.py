@@ -2,6 +2,7 @@
 import sys, os, json, hmac, hashlib, sqlite3
 from datetime import date, timedelta
 from boletin import conducta_de_muestra
+from docentes import agregar_fichas_de_muestra
 from aprendizaje import agregar_malla_de_muestra, agregar_material_de_muestra, agregar_nombres_de_representantes
 
 def firmar(s):
@@ -61,6 +62,7 @@ def inicializar(db, fecha, numeros, canal):
 
     agregar_material_de_muestra(db)
     with db:
+        agregar_fichas_de_muestra(db)
         agregar_malla_de_muestra(db)
         agregar_nombres_de_representantes(db)
 

@@ -5,6 +5,7 @@ from http.server import HTTPServer, BaseHTTPRequestHandler
 import json, os, re, sqlite3, hmac
 from inicializar import firmar
 from boletin import resumen
+from docentes import consultar_docentes
 from aprendizaje import (
     consultar_lecturas, consultar_libros, detallar_tarea, materia_solicitada,
     consultar_temas_de_clase, normalizar, recomendar_refuerzo,
@@ -21,7 +22,8 @@ def menu(representante, alumno):
         "📝 Ver tareas y páginas para leer\n"
         "📅 Revisar su asistencia\n"
         "📖 Ver qué temas está estudiando\n"
-        "📚 Saber qué temas necesita reforzar\n\n"
+        "📚 Saber qué temas necesita reforzar\n"
+        "👩‍🏫 Conocer a sus docentes\n\n"
         "Puedes escribirme o mandarme una nota de voz 🎙️"
     )
 
@@ -74,17 +76,9 @@ def respuesta(db,id,nombre,q,hoy,representante=None):
             return encabezado+'\n'+resumen(db,id,corte[0],solo_conducta)
         rows=db.execute('SELECT materia,actividad,puntaje FROM notas WHERE alumno=? AND corte=? ORDER BY materia,actividad',(id,corte[0])).fetchall()
         return f'{nombre} · {corte[0]} · {corte[1]}\n' + ('\n'.join(f'{m} · {a}: {p:g}/10' for m,a,p in rows) if rows else 'Sin notas publicadas al corte.')
-    if 'horario' in q or any(x in q for x in ('profesora','profesor','docente')):
-        docentes = db.execute(
-            'SELECT nombre,materia,atencion FROM docentes WHERE alumno=? AND (? IS NULL OR materia=?) ORDER BY materia',
-            (id, materia, materia),
-        ).fetchall()
-        if not docentes:
-            return 'Coordinación puede confirmar el horario.'
-        return f'Docentes de {nombre}:\n' + '\n'.join(
-            f'• {docente} enseña {asignatura}. Atención: {atencion}.'
-            for docente, asignatura, atencion in docentes
-        )
+    ficha_docente = consultar_docentes(db, id, nombre, q, materia)
+    if ficha_docente is not None:
+        return ficha_docente
     if any(x in q for x in ('asist','falto','falta','ausen','vino','fue a clase','por que')):
         dia=hoy-timedelta(days=1) if 'ayer' in q else hoy
         rows=db.execute('SELECT hora,materia,estado,motivo FROM asistencia WHERE alumno=? AND dia=? ORDER BY hora',(id,dia.isoformat())).fetchall()

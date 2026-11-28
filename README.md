@@ -8,7 +8,7 @@ Para averiguar cómo le fue a su hija, un representante necesita localizar sus n
 
 ## Usuario
 
-El primer usuario es el representante que necesita información sobre uno o varios estudiantes a su cargo. También contemplamos un acceso para estudiantes que consultan sus propios horarios y actividades. En EIGHT, donde según la mentoría las actividades se realizan en clase, priorizamos notas, malla, convivencia, fichas docentes y experiencias formativas.
+El usuario principal es el padre, madre o representante legal que necesita información sobre un estudiante a su cargo. En EIGHT, según la mentoría, las actividades se realizan en clase. Allí priorizamos notas, malla, convivencia, fichas docentes y experiencias formativas.
 
 ## Evidencia recogida
 
@@ -18,14 +18,92 @@ Ese hallazgo orientó el prototipo. Después de consultar las notas, un padre pu
 
 **Entrevista FAM-01, 27 de noviembre de 2026.** Una representante que usa Runachay explicó que busca las calificaciones de una misma materia por partes. A veces se entera de una nota varios días después y le queda menos tiempo para conversar con sus hijos. Al conocer la propuesta, valoró poder hacer ese seguimiento por WhatsApp. [Hallazgos y minutos de la entrevista](docs/entrevista-fam-01.md)
 
-## Arquitectura propuesta
+La encuesta exploratoria reunió 33 respuestas. El 36,4 % reportó alguna dificultad al consultar información escolar. La entrevista con una representante documentó el problema de buscar notas por separado. [Encuesta de familias](docs/encuesta-familias.md) · [Investigación del equipo](docs/investigacion/README.md)
 
-1. WhatsApp Business Cloud entrega el mensaje a n8n. El número del colegio identifica la institución. El remitente se comprueba contra el directorio de contactos previamente verificados por el colegio.
-2. Si el representante tiene varios hijos, el asistente pide elegir uno. Antes de cada consulta, n8n comprueba que el vínculo siga vigente y limita la búsqueda a ese estudiante y colegio.
-3. Un adaptador consulta el origen configurado por la institución, inicialmente tablas de Excel 365 o vistas de PostgreSQL. El ejemplo de la demo recupera tres calificaciones del mes y la ficha profesional autorizada de la profesora.
-4. La respuesta llega al mismo chat en texto, imagen o Excel. La propuesta permite lectura local de adjuntos y un módulo opcional de IA en infraestructura del colegio. Las consultas a una IA externa se limitarían a campos autorizados con referencias temporales.
+## Qué se puede probar hoy
 
-![Recorrido propuesto del mensaje entre WhatsApp, n8n y la fuente escolar](docs/arquitectura.png)
+- **WhatsApp.** Un representante vinculado envía texto o una nota de voz y recibe una respuesta sobre su hijo.
+- **Web.** El visitante elige una familia ficticia y prueba las mismas consultas con texto o con el micrófono. La selección sirve para la demostración pública.
+- **Consultas escolares.** Notas al corte, promedio por materia, conducta, asistencia y su motivo registrado, tareas asignadas hoy y revisadas mañana, libros y páginas, temas de clase, refuerzo basado en notas y fichas profesionales de docentes.
+
+Para probar el recorrido, elige a Martín y pregunta «¿Qué temas está estudiando mi hijo en clase?», «¿Qué páginas tiene que leer para la práctica de fracciones?» o «¿Quién es Diego Paredes?». La ficha publicada incluye la materia, el título profesional, la experiencia y el horario de atención. [Abrir la demo web](https://jadai-aula-demo.lacedeno.chatgpt.site)
+
+## Arquitectura implementada
+
+```mermaid
+flowchart LR
+    familia["Representante"] --> meta["WhatsApp Business Cloud"]
+    visitante["Visitante de la demo"] --> web["Web con familias ficticias"]
+    meta --> flujoWhatsApp["Flujo de WhatsApp en n8n Cloud"]
+    web --> flujoWeb["Flujo web en n8n Cloud"]
+
+    subgraph aws["Servicios JADAI en AWS"]
+        escolar["API escolar"]
+        voz["faster-whisper en español"]
+        datos[("SQLite con datos de prueba")]
+        escolar --> datos
+    end
+
+    flujoWhatsApp -->|"Comprobar vínculo y consultar"| escolar
+    flujoWhatsApp -->|"Transcribir audio autorizado"| voz
+    flujoWeb -->|"Consultar familia de prueba"| escolar
+    flujoWeb -->|"Transcribir audio"| voz
+
+    flujoWhatsApp -->|"Enviar respuesta"| meta
+    flujoWeb -->|"Devolver respuesta"| web
+```
+
+### Cómo responde a una nota de voz
+
+```mermaid
+sequenceDiagram
+    actor Padre as Representante
+    participant Meta as WhatsApp Business Cloud
+    participant N as n8n Cloud
+    participant E as API escolar
+    participant W as Whisper en AWS
+    participant D as SQLite
+
+    Padre->>Meta: Envía una nota de voz
+    Meta->>N: Entrega el evento con remitente, canal e ID del audio
+    N->>E: Verifica el vínculo del remitente
+    E->>D: Busca el alumno autorizado para ese canal y número
+    D-->>E: Devuelve el vínculo
+    E-->>N: Autoriza el acceso al audio para la consulta
+    N->>Meta: Descarga el archivo de audio
+    N->>W: Envía el audio para transcribirlo
+    W-->>N: Devuelve la pregunta en texto
+    N->>E: Consulta con el remitente verificado y la pregunta
+    E->>D: Lee los registros de ese alumno
+    D-->>E: Devuelve los datos escolares
+    E-->>N: Devuelve la respuesta preparada
+    N->>Meta: Envía la respuesta al mismo chat
+    Meta-->>Padre: Entrega el mensaje
+```
+
+El texto entra directamente a la API escolar. Allí se valida el vínculo y la consulta antes de leer los registros. Un número sin vínculo recibe instrucciones para activarlo. La transcripción corre en AWS con **faster-whisper Tiny** y reintenta con **Base** cuando la primera lectura carece de vocabulario reconocido por el bot. Las respuestas escolares se construyen con reglas y registros de SQLite. [Flujo de WhatsApp](n8n/aula-cloud-consultas.json) · [Flujo web](n8n/demo-web.json) · [Código de transcripción](src/transcribir_audio.py)
+
+## Qué guarda la base de datos
+
+La base activa es **SQLite**. El JSON del repositorio permite inspeccionar los datos sintéticos. La relación clave es **canal y representante verificado → alumno → registro escolar**.
+
+| Tabla | Campos principales | Para qué se usa |
+| --- | --- | --- |
+| `alumnos` | ID y nombre | Identificar al estudiante. |
+| `vinculos` | Canal, hash del teléfono, alumno y nombre de trato | Identificar al representante y resolver a qué alumno puede consultar. |
+| `cortes` | ID y fecha del corte | Elegir el período publicado. |
+| `notas` | Alumno, corte, materia, actividad y puntaje | Mostrar calificaciones y calcular el promedio por materia. |
+| `conducta` | Alumno, corte y valoración | Mostrar la valoración registrada. |
+| `tareas` | Alumno, materia, título, fecha de asignación, fecha de revisión y estado | Distinguir las tareas que dejaron hoy de las que se revisan mañana. |
+| `asistencia` | Alumno, fecha, hora, materia, estado y motivo | Mostrar el registro por clase y el motivo cuando el colegio lo informa. |
+| `libros` y `libros_por_materia` | ID, título, edición y relación alumno–materia–libro | Encontrar el libro usado en cada materia. |
+| `lecturas_tarea` | Alumno, tarea, libro y páginas inicial y final | Indicar qué páginas se leen para cada tarea. |
+| `temas_de_clase` | Alumno, materia, tema y fecha de publicación | Responder qué está estudiando. |
+| `temas_evaluados` | Alumno, corte, materia, actividad, tema, libro y páginas | Relacionar una nota con el tema evaluado y el material de repaso. |
+| `docentes` y `fichas_docentes` | Alumno, materia, docente y horario de atención. Ficha con título, años de docencia, trayectoria, especialidad y edad de muestra. | Explicar quién enseña la materia y cómo contactarlo por coordinación. |
+| `seguimiento` | Alumno, día y observación | Resumir avances de la semana que el colegio dejó registrados. |
+
+Por ejemplo, una tarea de fracciones guarda la fecha de asignación y la fecha de revisión por separado. Su lectura apunta a un libro y a un rango de páginas. La recomendación de repaso usa el tema asociado a cada **actividad calificada**, con su nota y las páginas vinculadas. [Ver datos de prueba](data/escuela-pruebas.json) · [Origen y carga de datos](data/README.md) · [Inicializador de SQLite](src/colegio/inicializar.py)
 
 ## Demo interactiva
 
@@ -39,7 +117,43 @@ Para probar la web publicada basta un navegador con conexión. Para grabar, perm
 
 Para replicar el backend importa `n8n/demo-web.json`, configura una credencial `httpHeaderAuth` con `Authorization: Bearer <ASR_BEARER>`, ajusta las URL de los servicios y publica el flujo. Los servicios necesitan la base inicializada por `src/colegio/inicializar.py`, `ASR_BEARER` y el servicio de transcripción descrito en `deploy/demo/`. El archivo de datos sintéticos se describe en [data/README.md](data/README.md). La exportación omite credenciales y se deben configurar antes de activar el flujo.
 
-El servicio escolar responde con consultas y reglas deterministas. El servicio de voz usa faster-whisper tiny con base como respaldo en la configuración desplegada. La demo no mide una mejora real de aprendizaje ni sustituye pruebas con familias.
+La experiencia web permite ensayar con familias ficticias. Para la presentación en WhatsApp, la línea del representante debe estar vinculada en la base de prueba.
+
+## Próximos módulos
+
+Los siguientes recorridos son propuestas para el piloto. Hoy el bot lee registros de prueba ya cargados en SQLite.
+
+```mermaid
+flowchart LR
+    sistema["Portal docente, LMS o ERP"] -->|"API autorizada"| importar["Normalizar y validar registros"]
+    excel["Archivo Excel institucional"] -->|"Extraer filas y mapear columnas"| importar
+    profesor["Docente autenticado"] -->|"Mensaje o nota de voz"| borrador["Interpretar mensaje y preparar borrador"]
+    importar --> revisar["Previsualizar cambios y resolver diferencias"]
+    borrador --> revisar
+    revisar -->|"Confirmar publicación"| oficial[("Registros escolares autorizados")]
+    oficial --> consulta["Consulta del representante"]
+    consulta -->|"Derivar una pregunta al docente"| profesor
+```
+
+### Integración por API con los sistemas del colegio
+
+Un administrador autoriza el acceso al sistema donde los profesores ya registran notas, asistencia, tareas o planificación. El adaptador vincula los identificadores del sistema de origen con los del colegio y trae únicamente los campos necesarios. La primera integración puede ser de lectura. Cada registro conserva su origen y fecha de sincronización, y el bot muestra la fecha de corte cuando corresponde.
+
+- **Ejemplo.** El profesor publica una nueva tarea en la plataforma escolar. La sincronización incorpora materia, curso, consigna, fecha de revisión y lectura asociada. La familia puede consultar cuándo se actualizó.
+
+### Importación de Excel asistida por un agente
+
+Coordinación carga un `.xlsx` y el agente propone equivalencias, como `Código alumno` → alumno y `Páginas a leer` → lectura de la tarea. El sistema valida identificadores, formatos, duplicados y rangos de páginas. La persona responsable revisa qué filas se incorporarían y confirma la carga. El agente trabaja con hojas y valores y las importaciones se registran por lote para poder corregirlas.
+
+- **Ejemplo.** Un Excel trae el promedio, la conducta y la fecha de corte. El agente muestra una vista previa por estudiante y señala las filas con un código desconocido antes de publicar.
+
+### Consulta al docente y carga por mensaje o voz
+
+Si falta un dato, el representante podrá enviar una consulta al docente asignado desde el canal escolar. El docente podrá responder a la familia o dictar una actualización para el registro de su curso. Si el mensaje es de voz, Whisper lo transcribe. El agente propone materia, curso, fecha, título, lectura y destinatarios. El profesor confirma el borrador dentro de sus permisos. La familia solo recibe la información que el colegio decide publicar.
+
+- **Ejemplo.** La profesora dice «Para séptimo, leer las páginas 42 a 45 de Matemáticas en práctica. Lo revisamos el lunes». El sistema le muestra la tarea estructurada con la fecha y el curso antes de guardarla. Una pregunta sobre cómo hacer el ejercicio puede resolverse en la conversación con la profesora.
+
+Antes de un piloto con expedientes reales, el colegio debe verificar los vínculos de representación, definir qué campos puede compartir por cada canal y limitar el acceso docente a sus cursos. Las fichas muestran información profesional autorizada y las importaciones conservan quién validó y publicó cada cambio. [Diseño de seguridad para representantes](docs/arquitectura-representantes.md)
 
 ## Equipo
 

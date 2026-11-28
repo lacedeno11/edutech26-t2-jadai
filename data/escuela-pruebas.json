@@ -640,8 +640,8 @@
   "temas_de_clase": [
     {
       "alumno": "EST-A",
-      "materia": "Ciencias",
-      "tema": "Etapas del ciclo del agua",
+      "materia": "Matemáticas",
+      "tema": "Suma de fracciones con distinto denominador",
       "publicado": "2026-11-28"
     },
     {
@@ -652,14 +652,14 @@
     },
     {
       "alumno": "EST-A",
-      "materia": "Matemáticas",
-      "tema": "Suma de fracciones con distinto denominador",
+      "materia": "Ciencias",
+      "tema": "Etapas del ciclo del agua",
       "publicado": "2026-11-28"
     },
     {
       "alumno": "EST-B",
-      "materia": "Ciencias",
-      "tema": "Cambios de estado del agua",
+      "materia": "Matemáticas",
+      "tema": "Fracciones equivalentes",
       "publicado": "2026-11-28"
     },
     {
@@ -670,8 +670,8 @@
     },
     {
       "alumno": "EST-B",
-      "materia": "Matemáticas",
-      "tema": "Fracciones equivalentes",
+      "materia": "Ciencias",
+      "tema": "Cambios de estado del agua",
       "publicado": "2026-11-28"
     },
     {
@@ -697,6 +697,32 @@
       "materia": "Lengua",
       "tema": "Leyendas ecuatorianas y reseñas",
       "publicado": "2026-11-28"
+    }
+  ],
+  "fichas_docentes": [
+    {
+      "nombre": "Diego Paredes",
+      "edad": 36,
+      "titulo": "Licenciatura en Educación con mención en Lengua y Literatura",
+      "anios_docencia": 9,
+      "trayectoria": "Ha enseñado en básica superior y bachillerato. Antes coordinó el club de lectura del Colegio Horizonte.",
+      "especialidad": "Comprensión lectora, escritura y expresión oral"
+    },
+    {
+      "nombre": "Ana Ríos",
+      "edad": 39,
+      "titulo": "Licenciatura en Educación Matemática",
+      "anios_docencia": 12,
+      "trayectoria": "Ha enseñado Matemáticas en básica superior y dirigió talleres de resolución de problemas en el Colegio Sendero.",
+      "especialidad": "Razonamiento matemático y resolución de problemas"
+    },
+    {
+      "nombre": "Valeria Mendoza",
+      "edad": 34,
+      "titulo": "Licenciatura en Educación con mención en Ciencias Naturales",
+      "anios_docencia": 8,
+      "trayectoria": "Ha enseñado en básica superior y coordinó actividades de laboratorio en el Colegio Nueva Alameda.",
+      "especialidad": "Aprendizaje experimental y proyectos de ciencias"
     }
   ]
 }
