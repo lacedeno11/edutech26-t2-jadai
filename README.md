@@ -14,7 +14,9 @@ El primer usuario es el representante que necesita información sobre uno o vari
 
 **Mentoría M-01, 27 de noviembre de 2026.** En conversación con el equipo, un mentor de EIGHT explicó que las familias preguntan cómo se relaciona lo aprendido con habilidades de futuro, cómo se desenvuelven sus hijos con otros estudiantes y quiénes son sus profesores. El equipo tomó apuntes sobre la necesidad de dar visibilidad al perfil docente y a las experiencias que ayudan a practicar esas habilidades.
 
-Ese hallazgo orientó el prototipo. Después de consultar las notas, un padre puede preguntar quién enseña Diseño y cuándo puede conversar con esa persona. La dificultad para navegar la plataforma es una hipótesis del equipo que queda por contrastar con familias. La entrevista directa con un representante queda pendiente de documentación.
+Ese hallazgo orientó el prototipo. Después de consultar las notas, un padre puede preguntar quién enseña Diseño y cuándo puede conversar con esa persona. 
+
+**Entrevista FAM-01, 27 de noviembre de 2026.** Una representante que usa Runachay explicó que busca las calificaciones de una misma materia por partes. A veces se entera de una nota varios días después y le queda menos tiempo para conversar con sus hijos. Al conocer la propuesta, valoró poder hacer ese seguimiento por WhatsApp. [Hallazgos y minutos de la entrevista](docs/entrevista-fam-01.md)
 
 ## Arquitectura propuesta
 
