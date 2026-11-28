@@ -7,6 +7,8 @@ Conocer cómo las familias consultan información escolar, qué dificultades enc
 - Fecha de apertura: 27 de noviembre de 2026 (America/Guayaquil).
 - [Enlace para responder](https://docs.google.com/forms/d/e/1FAIpQLSeekBEsYpt2I-Sawc_pHNG45pgx7aVrZDw_SprLbSc9lFGbTg/viewform).
 - Meta: al menos 30 respuestas reales, una por familia.
+- Recepción cerrada: 28 de noviembre de 2026, 09:12 (America/Guayaquil, GMT-05:00).
+- Total al corte: 33 respuestas recibidas. Cierre verificado en el editor y en el enlace público, que muestra «ya no acepta respuestas».
 - Preguntas 1 a 5: opción múltiple, una sola respuesta, obligatorias.
 - Pregunta 6: respuesta corta, opcional.
 - No se recopilan correos electrónicos. Se comprobó el acceso desde una ventana privada sin iniciar sesión, con las cinco preguntas obligatorias y la sexta opcional. No se enviaron respuestas de prueba.
@@ -91,7 +93,7 @@ Registrar fecha de corte y total real. Publicar únicamente resultados agregados
 
 Expresar cada indicador como cantidad/denominador y porcentaje. No publicar respuestas individuales, nombres, correos ni exportaciones de microdatos. No atribuir representatividad nacional a la muestra.
 
-El segundo commit se realizará cuando existan al menos 30 respuestas reales, con el mensaje: `docs: incorporar resultados de encuesta a familias`.
+Resultados incorporados al superar la meta de recepción, mediante el commit `docs: incorporar resultados de encuesta a familias`. El anonimato no permite certificar que cada envío corresponda a una familia distinta.
 
 ## Registro de cambios del instrumento
 
@@ -115,4 +117,105 @@ Opciones vigentes:
 
 «No encontré la respuesta» y «No recuerdo» no cambiaron. Se actualizó el indicador del plan de análisis a «5 minutos o más» para respetar las nuevas franjas; no se interpretará como «más de 5 minutos».
 
-Al revisar el editor figuraba una respuesta recibida. No se ha determinado si fue enviada antes o después de la modificación, ni se han consultado o publicado sus respuestas individuales. Antes del corte, comprobar si hay respuestas de ambas versiones. Conservar la versión aplicable cuando sea identificable; no asumir que las etiquetas actuales describen respuestas anteriores. No mezclar franjas incompatibles sin una agrupación válida. Si no se puede reconstruir la versión de una respuesta, declarar esa limitación y excluirla del indicador temporal cuando corresponda, indicando el denominador real. Este ajuste documental no modifica el formulario ni elimina respuestas.
+Al registrar el cambio figuraba una respuesta recibida. La revisión de compatibilidad se completó al corte del 28 de noviembre: se leyó la exportación completa de 33 respuestas. Todas las respuestas de tiempo exportadas coinciden con opciones vigentes; no aparecen etiquetas antiguas. Sin embargo, no se obtuvo una hora verificable de modificación ni un historial que demuestre qué versión vio la primera persona. Por prudencia, esa primera respuesta se excluye únicamente del indicador temporal principal. Se conserva para las demás preguntas, cuyas opciones no cambiaron. No se modifica ni elimina ninguna respuesta. Véase la metodología y la sensibilidad más abajo.
+
+## Resultados al cierre — 28 de noviembre de 2026
+
+### Corte y controles de calidad
+
+- Cierre de recepción confirmado el 28 de noviembre de 2026 a las 09:12, hora de Ecuador (GMT-05:00). No se reabrió la encuesta.
+- 33 envíos recibidos; 33 respuestas en cada pregunta obligatoria; 26 respuestas no vacías en la pregunta abierta y 7 en blanco.
+- Fuente: exportación CSV de Google Forms descargada después del cierre y cotejada con el resumen del formulario. Las frecuencias de cada pregunta cerrada suman 33.
+- No hay filas completamente idénticas incluyendo marca temporal. Al comparar únicamente las respuestas se detectan dos coincidencias adicionales, pero no prueban que una misma familia haya respondido varias veces. Se conservan los 33 envíos y se declara que no se puede verificar la regla de una respuesta por familia.
+- No se enviaron respuestas de prueba por parte del asistente. No se eliminó ni alteró ninguna respuesta. No se publica el CSV, marcas temporales individuales ni combinaciones de respuestas de una persona.
+
+### Tres indicadores previstos para el pitch
+
+1. **Alguna dificultad: 12/33 (36,4%).** Numerador: todas las opciones de la pregunta 4 distintas de «No tuve dificultad», incluida «Otra». Denominador: los 33 envíos con respuesta válida a esa pregunta. En contraste, 21/33 (63,6%) declararon no haber tenido dificultad.
+2. **5 minutos o más: 18/29 (62,1%), cálculo conservador.** Numerador: las tres franjas desde «De 5 a 10 minutos» en adelante, entre los registros incluidos. Se excluye preventivamente la primera respuesta, cuya versión del instrumento no se pudo verificar, y se excluyen 2 «No recuerdo» y 1 «No encontré la respuesta». Denominador: 33 − 1 − 2 − 1 = 29. El indicador no equivale a «más de 5 minutos» ni demuestra que toda la espera se deba a problemas de la plataforma.
+3. **Preferencia por asistente privado en WhatsApp: 5/33 (15,2%).** Denominador: los 33 envíos con respuesta válida a la pregunta 5. La opción más elegida fue conversación directa con docente o secretaría: 16/33 (48,5%). No se deben sumar grupos de WhatsApp a la categoría del asistente privado ni presentar esta preferencia minoritaria como adopción validada.
+
+### Compatibilidad de la pregunta de tiempo y sensibilidad
+
+La exportación contiene exclusivamente las seis opciones actuales de la pregunta 3. Esto verifica la compatibilidad de las etiquetas almacenadas, pero no prueba que la primera persona respondiera después del cambio: no se recuperó una hora verificable de edición o un historial del instrumento. No se afirma que hubo respuestas previas al cambio ni que no las hubo.
+
+Para evitar interpretar de forma incorrecta esa respuesta, el indicador temporal principal excluye la primera observación. Las 32 restantes se recibieron después de la única respuesta que ya existía al documentar el cambio; 29 de ellas indican una franja numérica.
+
+Como sensibilidad, si se usan todas las etiquetas actuales exportadas, el resultado es **19/30 (63,3%)** con 5 minutos o más; se excluyen únicamente los 2 «No recuerdo» y el 1 «No encontré la respuesta». La diferencia respecto del cálculo conservador es de aproximadamente 1,3 puntos porcentuales antes de redondear. No usar esta variante para afirmar que se comprobó la versión original vista por la primera persona.
+
+El umbral estricto «más de 5 minutos» no puede reconstruirse: la opción «De 5 a 10 minutos» incluye exactamente 5. «Más de 10 minutos», entre los 29 registros del cálculo conservador, corresponde a 8/29 (27,6%).
+
+### Distribuciones completas de preguntas cerradas
+
+Los siguientes porcentajes usan 33 como denominador. Las categorías temporales se presentan tal como aparecen en la exportación; el cálculo temporal principal tiene las exclusiones descritas arriba. Los porcentajes pueden no sumar exactamente 100% por redondeo.
+
+#### 1. Información buscada
+
+- Calificaciones de una materia: 7/33 (21,2%).
+- Asistencia o atrasos: 0/33 (0,0%).
+- Tareas o fechas de entrega: 13/33 (39,4%).
+- Qué estaba aprendiendo mi hijo/a: 3/33 (9,1%).
+- Comportamiento o convivencia: 4/33 (12,1%).
+- Quién enseña una materia o cómo contactar al docente: 0/33 (0,0%).
+- Otra información: 6/33 (18,2%).
+- No recuerdo: 0/33 (0,0%).
+
+#### 2. Primer canal consultado
+
+- Plataforma o aplicación del colegio: 6/33 (18,2%).
+- Grupo de WhatsApp del curso: 8/33 (24,2%).
+- Mensaje directo a un docente o a secretaría: 11/33 (33,3%).
+- Correo o comunicado del colegio: 1/33 (3,0%).
+- Le pregunté a mi hijo/a: 5/33 (15,2%).
+- Otro medio: 2/33 (6,1%).
+- No recuerdo: 0/33 (0,0%).
+
+#### 3. Tiempo de consulta: categorías que figuran en la exportación
+
+- Menos de 5 minutos: 11/33 (33,3%).
+- De 5 a 10 minutos: 10/33 (30,3%).
+- Más de 10 y hasta 30 minutos: 7/33 (21,2%).
+- Más de 30 minutos: 2/33 (6,1%).
+- No encontré la respuesta: 1/33 (3,0%).
+- No recuerdo: 2/33 (6,1%).
+
+#### 4. Principal dificultad
+
+- No tuve dificultad: 21/33 (63,6%).
+- Me costó entrar a la plataforma: 2/33 (6,1%).
+- No sabía en qué sección buscar: 1/33 (3,0%).
+- Tuve que revisar varias pantallas o mensajes: 2/33 (6,1%).
+- La información todavía no estaba publicada o actualizada: 0/33 (0,0%).
+- Necesité que alguien me explicara la respuesta: 4/33 (12,1%).
+- Otra: 3/33 (9,1%).
+
+#### 5. Canal preferido para la próxima consulta
+
+- Plataforma o aplicación del colegio: 6/33 (18,2%).
+- Chat privado de WhatsApp con el asistente del colegio: 5/33 (15,2%).
+- Grupo de WhatsApp del curso: 3/33 (9,1%).
+- Conversación directa con un docente o con secretaría: 16/33 (48,5%).
+- Correo electrónico: 1/33 (3,0%).
+- Me es indiferente: 1/33 (3,0%).
+- Otro: 1/33 (3,0%).
+
+### Pregunta abierta: dos temas recurrentes
+
+Se revisaron directamente las 26 respuestas no vacías; no se tomó el resumen automático de Gemini como evidencia suficiente. Se identificaron consultas recurrentes sobre progreso académico y sobre comportamiento. Los ejemplos siguientes son **paráfrasis anonimizadas**, no citas textuales ni respuestas individuales reproducidas:
+
+- **Rendimiento, aprendizaje y dificultades:** «¿Cómo va en sus materias y en cuáles necesita apoyo?»
+- **Comportamiento y convivencia:** «¿Cómo se comporta en clase y cómo puedo acompañarlo?»
+
+Una misma respuesta puede referirse a ambos temas. No se asignan porcentajes temáticos sin una codificación formal. No se publican las respuestas abiertas completas.
+
+### Interpretación y uso en el pitch
+
+Frase sustentada: «En nuestra encuesta exploratoria recibimos 33 respuestas. El 36,4% reportó alguna dificultad al consultar información escolar. En el cálculo conservador, 18 de 29 respuestas con tiempo interpretable indicaron 5 minutos o más».
+
+El hallazgo invita a probar un acceso conversacional con orientaciones claras y derivación humana. Es una interpretación del equipo: esta encuesta no demuestra que la IA resuelva esas dificultades ni mide ahorro de tiempo, aprendizaje o riesgo de abandono.
+
+La preferencia declarada más frecuente fue hablar directamente con personal de la institución. El asistente privado de WhatsApp obtuvo 15,2%, por lo que conviene ofrecer acompañamiento y acceso a personas, y validar el prototipo con familias antes de afirmar aceptación generalizada.
+
+### Limitaciones
+
+Muestra anónima por conveniencia, sin selección probabilística ni verificación de identidad, parentesco o una familia por envío. No representa a Ecuador ni permite generalizar al conjunto de padres de familia. Se pidió recordar una consulta previa y no se midieron tiempos observados. Hubo un cambio de franjas temporales durante la recolección y se aplicó la exclusión preventiva indicada. No se dispone de datos demográficos para examinar representatividad. Los resultados describen los envíos recibidos, no causalidad ni impacto del producto.
