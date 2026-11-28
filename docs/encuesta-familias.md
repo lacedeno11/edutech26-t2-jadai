@@ -7,7 +7,8 @@ Conocer cómo las familias consultan información escolar, qué dificultades enc
 - Fecha de apertura: 27 de noviembre de 2026 (America/Guayaquil).
 - [Enlace para responder](https://docs.google.com/forms/d/e/1FAIpQLSeekBEsYpt2I-Sawc_pHNG45pgx7aVrZDw_SprLbSc9lFGbTg/viewform).
 - Meta: al menos 30 respuestas reales, una por familia.
-- Recepción cerrada: 28 de noviembre de 2026, 09:12 (America/Guayaquil, GMT-05:00).
+- Primer cierre y corte: 28 de noviembre de 2026, 09:12 (America/Guayaquil, GMT-05:00).
+- Estado actual: recepción reabierta el 28 de noviembre de 2026 a las 09:53 (America/Guayaquil), por solicitud de Iván. El enlace para responder se mantiene.
 - Total al corte: 33 respuestas recibidas. Cierre verificado en el editor y en el enlace público, que muestra «ya no acepta respuestas».
 - Preguntas 1 a 5: opción múltiple, una sola respuesta, obligatorias.
 - Pregunta 6: respuesta corta, opcional.
@@ -123,7 +124,7 @@ Al registrar el cambio figuraba una respuesta recibida. La revisión de compatib
 
 ### Corte y controles de calidad
 
-- Cierre de recepción confirmado el 28 de noviembre de 2026 a las 09:12, hora de Ecuador (GMT-05:00). No se reabrió la encuesta.
+- Primer cierre de recepción confirmado el 28 de noviembre de 2026 a las 09:12, hora de Ecuador (GMT-05:00). La recepción se reabrió a las 09:53; los resultados de esta sección corresponden exclusivamente al primer corte de 33 envíos.
 - 33 envíos recibidos; 33 respuestas en cada pregunta obligatoria; 26 respuestas no vacías en la pregunta abierta y 7 en blanco.
 - Fuente: exportación CSV de Google Forms descargada después del cierre y cotejada con el resumen del formulario. Las frecuencias de cada pregunta cerrada suman 33.
 - No hay filas completamente idénticas incluyendo marca temporal. Al comparar únicamente las respuestas se detectan dos coincidencias adicionales, pero no prueban que una misma familia haya respondido varias veces. Se conservan los 33 envíos y se declara que no se puede verificar la regla de una respuesta por familia.
@@ -219,3 +220,7 @@ La preferencia declarada más frecuente fue hablar directamente con personal de 
 ### Limitaciones
 
 Muestra anónima por conveniencia, sin selección probabilística ni verificación de identidad, parentesco o una familia por envío. No representa a Ecuador ni permite generalizar al conjunto de padres de familia. Se pidió recordar una consulta previa y no se midieron tiempos observados. Hubo un cambio de franjas temporales durante la recolección y se aplicó la exclusión preventiva indicada. No se dispone de datos demográficos para examinar representatividad. Los resultados describen los envíos recibidos, no causalidad ni impacto del producto.
+
+## Reapertura de recepción — 28 de noviembre de 2026
+
+A las 09:53 (America/Guayaquil, GMT-05:00) se reactivó «Se aceptan respuestas» por solicitud de Iván y se verificó que el ajuste quedó guardado. Se conserva el mismo enlace, las preguntas y las respuestas existentes. El primer corte de 33 envíos y sus indicadores permanecen como registro histórico. Las nuevas respuestas se incorporarán a un corte posterior, con su propia fecha, total y denominadores; no se actualizarán silenciosamente las cifras ya citadas en el pitch.
