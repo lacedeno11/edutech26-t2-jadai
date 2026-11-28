@@ -2,6 +2,8 @@
 
 Una representante contó al equipo cómo consulta la información escolar de sus hijos. La entrevista se realizó por Google Meet y se registró en Fathom. Las marcas de tiempo permiten localizar los pasajes en la grabación.
 
+[Descargar la grabación completa de la entrevista (MP4, 13 min 24 s)](https://github.com/lacedeno11/edutech26-t2-jadai/releases/download/evidencia-fam-01/entrevista-FAM-01.mp4)
+
 | Minuto aproximado | Evidencia |
 | --- | --- |
 | 04:27 | Al preguntarle cómo se entera de las calificaciones y la asistencia, la representante identifica la plataforma escolar que usa su familia. |
@@ -13,4 +15,4 @@ Una representante contó al equipo cómo consulta la información escolar de sus
 
 **Decisión para la demo.** Mostrar las calificaciones de un estudiante agrupadas por materia y período, y permitir una pregunta de seguimiento en el mismo chat.
 
-**Alcance.** La entrevista recoge la experiencia de una familia y su reacción al concepto. La participante no dio una duración numérica para la consulta. También señaló que algunas tareas se califican o se comunican días después. Un aviso por WhatsApp depende de que el colegio haya registrado la nota. Queda pendiente medir tiempos y probar el flujo con usuarios. El equipo conserva la grabación y la transcripción automática de Fathom en un archivo privado.
+**Alcance.** La entrevista recoge la experiencia de una familia y su reacción al concepto. La participante no dio una duración numérica para la consulta. También señaló que algunas tareas se califican o se comunican días después. Un aviso por WhatsApp depende de que el colegio haya registrado la nota. Queda pendiente medir tiempos y probar el flujo con usuarios. El equipo conserva la transcripción automática de Fathom en su archivo privado.
