@@ -9,7 +9,8 @@ Conocer cómo las familias consultan información escolar, qué dificultades enc
 - Meta: al menos 30 respuestas reales, una por familia.
 - Primer cierre y corte: 28 de noviembre de 2026, 09:12 (America/Guayaquil, GMT-05:00).
 - Estado actual: recepción reabierta el 28 de noviembre de 2026 a las 09:53 (America/Guayaquil), por solicitud de Iván. El enlace para responder se mantiene.
-- Total al corte: 33 respuestas recibidas. Cierre verificado en el editor y en el enlace público, que muestra «ya no acepta respuestas».
+- Total del primer corte: 33 respuestas recibidas; cierre verificado en ese momento en el editor y en el enlace público.
+- Último corte publicado: **43 respuestas**, 28 de noviembre de 2026 a las 12:18 (America/Guayaquil). Véase la actualización de datos agregados al final.
 - Preguntas 1 a 5: opción múltiple, una sola respuesta, obligatorias.
 - Pregunta 6: respuesta corta, opcional.
 - No se recopilan correos electrónicos. Se comprobó el acceso desde una ventana privada sin iniciar sesión, con las cinco preguntas obligatorias y la sexta opcional. No se enviaron respuestas de prueba.
@@ -224,3 +225,72 @@ Muestra anónima por conveniencia, sin selección probabilística ni verificaci�
 ## Reapertura de recepción — 28 de noviembre de 2026
 
 A las 09:53 (America/Guayaquil, GMT-05:00) se reactivó «Se aceptan respuestas» por solicitud de Iván y se verificó que el ajuste quedó guardado. Se conserva el mismo enlace, las preguntas y las respuestas existentes. El primer corte de 33 envíos y sus indicadores permanecen como registro histórico. Las nuevas respuestas se incorporarán a un corte posterior, con su propia fecha, total y denominadores; no se actualizarán silenciosamente las cifras ya citadas en el pitch.
+
+
+## Actualización de datos agregados — segundo corte de 43 respuestas
+
+- Fecha de corte: 28 de noviembre de 2026, 12:18 (America/Guayaquil, GMT-05:00), correspondiente a la descarga de la nueva exportación.
+- Total: **43 respuestas**, 10 adicionales respecto del primer corte de 33.
+- Fuente: nueva exportación CSV de Google Forms, cotejada con el contador y las frecuencias del resumen del formulario.
+- Cada pregunta obligatoria tiene 43 respuestas. Los porcentajes siguientes usan **43 como denominador**, incluyen todos los envíos y se redondean a una cifra decimal; pueden no sumar exactamente 100%.
+- Pregunta abierta: **35 respuestas no vacías y 8 en blanco**. No se publican textos individuales ni microdatos.
+- La recepción continúa abierta. Este total corresponde al corte indicado, no a un contador en tiempo real.
+- Los resultados anteriores de 33 envíos se conservan como histórico; para citar las distribuciones actuales debe usarse esta sección.
+
+### Frecuencias actualizadas
+
+#### 1. Información buscada
+
+- Calificaciones de una materia: 12/43 (27,9%).
+- Asistencia o atrasos: 1/43 (2,3%).
+- Tareas o fechas de entrega: 14/43 (32,6%).
+- Qué estaba aprendiendo mi hijo/a: 4/43 (9,3%).
+- Comportamiento o convivencia: 5/43 (11,6%).
+- Quién enseña una materia o cómo contactar al docente: 1/43 (2,3%).
+- Otra información: 6/43 (14,0%).
+- No recuerdo: 0/43 (0,0%).
+
+#### 2. Primer canal consultado
+
+- Plataforma o aplicación del colegio: 9/43 (20,9%).
+- Grupo de WhatsApp del curso: 10/43 (23,3%).
+- Mensaje directo a un docente o a secretaría: 16/43 (37,2%).
+- Correo o comunicado del colegio: 1/43 (2,3%).
+- Le pregunté a mi hijo/a: 5/43 (11,6%).
+- Otro medio: 2/43 (4,7%).
+- No recuerdo: 0/43 (0,0%).
+
+#### 3. Tiempo de consulta: etiquetas de la exportación
+
+- Menos de 5 minutos: 14/43 (32,6%).
+- De 5 a 10 minutos: 12/43 (27,9%).
+- Más de 10 y hasta 30 minutos: 10/43 (23,3%).
+- Más de 30 minutos: 4/43 (9,3%).
+- No encontré la respuesta: 1/43 (2,3%).
+- No recuerdo: 2/43 (4,7%).
+
+#### 4. Principal dificultad
+
+- No tuve dificultad: 27/43 (62,8%).
+- Me costó entrar a la plataforma: 3/43 (7,0%).
+- No sabía en qué sección buscar: 1/43 (2,3%).
+- Tuve que revisar varias pantallas o mensajes: 2/43 (4,7%).
+- La información todavía no estaba publicada o actualizada: 1/43 (2,3%).
+- Necesité que alguien me explicara la respuesta: 4/43 (9,3%).
+- Otra: 5/43 (11,6%).
+
+#### 5. Canal preferido para la próxima consulta
+
+- Plataforma o aplicación del colegio: 12/43 (27,9%).
+- Chat privado de WhatsApp con el asistente del colegio: 6/43 (14,0%).
+- Grupo de WhatsApp del curso: 4/43 (9,3%).
+- Conversación directa con un docente o con secretaría: 18/43 (41,9%).
+- Correo electrónico: 1/43 (2,3%).
+- Me es indiferente: 1/43 (2,3%).
+- Otro: 1/43 (2,3%).
+
+### Notas de publicación
+
+Esta actualización contiene únicamente cantidades y porcentajes descriptivos, sin nuevas interpretaciones ni conclusiones para el producto. No se excluyó ninguna respuesta de las distribuciones anteriores. En particular, los tiempos se muestran tal como figuran en la exportación actual; se mantiene la advertencia histórica de que no se verificó qué versión de las franjas de tiempo vio la primera persona. No se presenta aquí un nuevo indicador temporal combinado.
+
+La encuesta es anónima y por conveniencia: se informa el número de respuestas recibidas y no se certifica que sean 43 familias distintas. No se publican archivos de respuestas completas, marcas temporales individuales ni datos personales.
