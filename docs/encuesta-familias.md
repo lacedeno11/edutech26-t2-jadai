@@ -43,10 +43,10 @@ Somos un equipo del Hackathon EduTech. Queremos conocer tu experiencia al consul
 
 ### 3. Aproximadamente, ¿cuánto tardaste en encontrar una respuesta?
 
-- Menos de 2 minutos
-- De 2 a 5 minutos
-- Más de 5 y hasta 10 minutos
-- Más de 10 minutos
+- Menos de 5 minutos
+- De 5 a 10 minutos
+- Más de 10 y hasta 30 minutos
+- Más de 30 minutos
 - No encontré la respuesta
 - No recuerdo
 
@@ -85,10 +85,34 @@ Solicitar una respuesta por familia. No se exige inicio de sesión ni se activa 
 Registrar fecha de corte y total real. Publicar únicamente resultados agregados:
 
 1. **Alguna dificultad:** cantidad que seleccionó cualquier opción distinta de «No tuve dificultad» en la pregunta 4, dividida entre el total de respuestas válidas a esa pregunta.
-2. **Más de 5 minutos:** suma de «Más de 5 y hasta 10 minutos» y «Más de 10 minutos», dividida entre quienes seleccionaron una de las cuatro franjas de tiempo de la pregunta 3. Excluir del denominador «No recuerdo» y «No encontré la respuesta»; informar ambas categorías por separado.
+2. **5 minutos o más (versión vigente):** suma de «De 5 a 10 minutos», «Más de 10 y hasta 30 minutos» y «Más de 30 minutos», dividida entre quienes seleccionaron una de las cuatro franjas numéricas de tiempo de la pregunta 3. Excluir del denominador «No recuerdo» y «No encontré la respuesta»; informar ambas categorías por separado. Las opciones vigentes no permiten calcular exactamente «más de 5 minutos», porque la franja «De 5 a 10 minutos» incluye el límite de 5. Como indicador adicional, se puede calcular «más de 10 minutos» sumando las dos franjas superiores con el mismo denominador.
 3. **Preferencia por chat privado de WhatsApp:** cantidad que eligió esa opción en la pregunta 5, dividida entre el total de respuestas válidas a esa pregunta.
 4. Identificar dos temas recurrentes en la pregunta abierta y presentar ejemplos anonimizados, si las respuestas permiten identificarlos; no inventar recurrencia.
 
 Expresar cada indicador como cantidad/denominador y porcentaje. No publicar respuestas individuales, nombres, correos ni exportaciones de microdatos. No atribuir representatividad nacional a la muestra.
 
 El segundo commit se realizará cuando existan al menos 30 respuestas reales, con el mensaje: `docs: incorporar resultados de encuesta a familias`.
+
+## Registro de cambios del instrumento
+
+### 27 de noviembre de 2026 — actualización de la pregunta 3
+
+Se comprobó en el editor de Google Forms que Iván modificó las cuatro franjas numéricas de tiempo. Las demás opciones de las preguntas 1 a 5 coinciden con el registro inicial; el enunciado y el carácter opcional de la pregunta 6 se conservan, con su instrucción de anonimización incorporada al texto visible.
+
+Opciones anteriores de la pregunta 3:
+
+- Menos de 2 minutos
+- De 2 a 5 minutos
+- Más de 5 y hasta 10 minutos
+- Más de 10 minutos
+
+Opciones vigentes:
+
+- Menos de 5 minutos
+- De 5 a 10 minutos
+- Más de 10 y hasta 30 minutos
+- Más de 30 minutos
+
+«No encontré la respuesta» y «No recuerdo» no cambiaron. Se actualizó el indicador del plan de análisis a «5 minutos o más» para respetar las nuevas franjas; no se interpretará como «más de 5 minutos».
+
+Al revisar el editor figuraba una respuesta recibida. No se ha determinado si fue enviada antes o después de la modificación, ni se han consultado o publicado sus respuestas individuales. Antes del corte, comprobar si hay respuestas de ambas versiones. Conservar la versión aplicable cuando sea identificable; no asumir que las etiquetas actuales describen respuestas anteriores. No mezclar franjas incompatibles sin una agrupación válida. Si no se puede reconstruir la versión de una respuesta, declarar esa limitación y excluirla del indicador temporal cuando corresponda, indicando el denominador real. Este ajuste documental no modifica el formulario ni elimina respuestas.
