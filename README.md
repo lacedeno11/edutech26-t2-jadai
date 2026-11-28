@@ -157,12 +157,12 @@ Antes de un piloto con expedientes reales, el colegio debe verificar los víncul
 
 ## Equipo
 
-| Integrante | Aporte previsto |
-| --- | --- |
-| Abrahan · lacedeno11 | Problema, usuario, arquitectura y exposición |
-| Eduardo · ivanzambranod | Entrevista, evidencia e impacto |
-| Jandony · JdesaG | Flujo de n8n, integración y pruebas |
-| Cristian · CrisIntriago | Coordinación del equipo, pitch y registro de entrega |
+| Integrante | Contribución al proyecto | Evidencia en GitHub |
+| --- | --- | --- |
+| **Abrahan** · `lacedeno11` | Implementación y despliegue del agente, flujos de n8n, integración de voz y consultas a la base escolar. | [Demo web y flujos](https://github.com/lacedeno11/edutech26-t2-jadai/commit/2583a280152ea7b1838565d87c47455774b5e7c9) · [Fichas docentes y datos de AWS](https://github.com/lacedeno11/edutech26-t2-jadai/commit/d32e10fc17a32213d410203f48803f917a7a4c27) |
+| **Eduardo** · `ivanzambranod` | Búsqueda de evidencia, encuesta a familias, análisis de respuestas y apoyo en entrevistas. | [Resultados de la encuesta](https://github.com/lacedeno11/edutech26-t2-jadai/commit/2f2d53a3447f7b0e78b4e9dfff8c3e8471b93317) · [Entrevista docente](https://github.com/lacedeno11/edutech26-t2-jadai/commit/7a07e93913d1649ec2c909b38652cf192f6f541b) |
+| **Cristhian** · `CrisIntriago` | Narrativa del pitch, guion de la actuación y selección de preguntas para la presentación. | [Guion de tres minutos](https://github.com/lacedeno11/edutech26-t2-jadai/commit/353d06cf6cafac2d37e3913e64eaadb7b136896a) |
+| **Jandony** · `JdesaG` | Preparación del pitch, definición de preguntas y respuestas del agente e investigación de las necesidades de las familias. | [Necesidades de las familias](https://github.com/lacedeno11/edutech26-t2-jadai/commit/af69aebafbe820e70a8e319aa1bf3d54b3d11715) · [Investigación aplicada al flujo](https://github.com/lacedeno11/edutech26-t2-jadai/commit/d2e64597c4c2deb1f84f6e1468a2b43b5e692dea) |
 
 ## Probar la simulación
 
