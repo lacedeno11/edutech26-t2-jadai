@@ -83,6 +83,20 @@ sequenceDiagram
 
 El texto entra directamente a la API escolar. Allí se valida el vínculo y la consulta antes de leer los registros. Un número sin vínculo recibe instrucciones para activarlo. La transcripción corre en AWS con **faster-whisper Tiny** y reintenta con **Base** cuando la primera lectura carece de vocabulario reconocido por el bot. Las respuestas escolares se construyen con reglas y registros de SQLite. [Flujo de WhatsApp](n8n/aula-cloud-consultas.json) · [Flujo web](n8n/demo-web.json) · [Código de transcripción](src/transcribir_audio.py)
 
+## Control de acceso y protección de datos
+
+Para el piloto con un colegio, proponemos que las familias puedan consultar información escolar dentro del chat de WhatsApp. La activación del acceso se hace con un **código de un solo uso**.
+
+1. **Verificar y vincular al representante.** El colegio comprueba qué estudiantes puede consultar cada representante. Desde su cuenta escolar autenticada, el representante genera un código de un solo uso con caducidad y lo envía desde el WhatsApp que quiere vincular.
+2. **Autorizar cada consulta.** La API escolar comprueba que la sesión y el vínculo sigan vigentes, y devuelve solo los datos del estudiante y los campos que el colegio autorizó para ese canal. El representante recibe la respuesta en el mismo chat. Si cambia el teléfono o el colegio revoca el vínculo, se invalida el acceso y se exige una nueva vinculación.
+3. **Procesar los datos en el servidor del colegio.** n8n, Whisper, la API escolar y la base de datos se alojarían en la red privada del colegio. Meta recibe y entrega los mensajes por WhatsApp Cloud API. Una pasarela HTTPS del colegio valida la firma del webhook antes de entregar el mensaje a n8n. [Webhooks de Meta](https://developers.facebook.com/docs/graph-api/webhooks/getting-started/) · [Condiciones de tratamiento de WhatsApp Business](https://www.whatsapp.com/legal/business-data-processing-terms)
+
+El artículo 25 de la LOPDP incluye los datos de niñas, niños y adolescentes entre las categorías especiales de datos personales. Antes de conectar expedientes reales, el colegio documentará la base jurídica y la finalidad de las consultas por WhatsApp, informará a las familias, delimitará los datos que se pueden enviar y revisará el encargo a JADAI y el tratamiento que realiza Meta. El código acredita el control del número vinculado. El colegio verifica por separado las facultades de representación. [LOPDP de Ecuador, arts. 7, 12, 21, 25 y 33–34](https://www.gob.ec/sites/default/files/regulations/2022-08/Ley-Org%C3%A1nica-Protecci%C3%B3n-Datos-Personales.pdf)
+
+El delegado de protección de datos del colegio participa en el análisis de riesgos. Si corresponde una evaluación de impacto, se completa antes de utilizar datos reales. El piloto prevé limitar la conservación de audios y transcripciones y mantener un registro de accesos con los metadatos necesarios para auditoría. [Reglamento del delegado, art. 10](https://www.spdp.gob.ec/wp-content/uploads/2026/11/28.01.01-SPSP-SPD-2025-0028-R-Reglamento-Delegado-de-Proteccion-de-Datos-Personales-signed.pdf) · [LOPDP, arts. 39–42](https://www.gob.ec/sites/default/files/regulations/2022-08/Ley-Org%C3%A1nica-Protecci%C3%B3n-Datos-Personales.pdf) · [Reforma sobre sistemas de IA de la SPDP](https://www.spdp.gob.ec/wp-content/uploads/2026/10/SPDP-SPD-2026-0037-R.pdf)
+
+La demostración actual utiliza n8n Cloud y AWS con registros escolares ficticios y vínculos de prueba preconfigurados. [Diseño de seguridad y pruebas de aceptación](docs/arquitectura-representantes.md)
+
 ## Qué guarda la base de datos
 
 La base activa es **SQLite**. El JSON del repositorio permite inspeccionar los datos sintéticos. La relación clave es **canal y representante verificado → alumno → registro escolar**.
@@ -153,7 +167,7 @@ Si falta un dato, el representante podrá enviar una consulta al docente asignad
 
 - **Ejemplo.** La profesora dice «Para séptimo, leer las páginas 42 a 45 de Matemáticas en práctica. Lo revisamos el lunes». El sistema le muestra la tarea estructurada con la fecha y el curso antes de guardarla. Una pregunta sobre cómo hacer el ejercicio puede resolverse en la conversación con la profesora.
 
-Antes de un piloto con expedientes reales, el colegio debe verificar los vínculos de representación, definir qué campos puede compartir por cada canal y limitar el acceso docente a sus cursos. Las fichas muestran información profesional autorizada y las importaciones conservan quién validó y publicó cada cambio. [Diseño de seguridad para representantes](docs/arquitectura-representantes.md)
+El acceso docente se limitaría a sus cursos. Las fichas mostrarían información profesional autorizada y las importaciones conservarían quién validó y publicó cada cambio. [Control de acceso y protección de datos](#control-de-acceso-y-protección-de-datos)
 
 ## Equipo
 
