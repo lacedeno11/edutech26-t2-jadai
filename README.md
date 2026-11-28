@@ -125,6 +125,12 @@ El delegado de protección de datos del colegio participa en el análisis de rie
 
 La demostración actual utiliza n8n Cloud y AWS con registros escolares ficticios y vínculos de prueba preconfigurados. [Diseño de seguridad y pruebas de aceptación](docs/arquitectura-representantes.md)
 
+### Reservar atención con un docente por WhatsApp
+
+Después de una ficha individual, la familia puede escribir «¿puedo sacar una cita?». La API conserva el docente durante 30 minutos para ese canal, representante y alumno. También se puede pedir «cita con Ana Ríos» directamente. El servicio ofrece hasta tres horarios de 15 minutos dentro de la franja de atención del docente, en hora de Ecuador. La familia elige un número y escribe **CONFIRMO** para reservar. **Mis citas** muestra las próximas reservas del mismo vínculo.
+
+La agenda de demostración se guarda en SQLite en un volumen persistente independiente. Montar un directorio de lectura y escritura para el usuario del servicio en `/agenda`, o configurar `AULA_AGENDA_DB` con una ruta persistente equivalente. La base escolar sigue montada en modo de solo lectura. La reserva se confirma en una transacción con una restricción única por canal, docente e inicio. Esta demo registra la cita en Aula JADAI; la coordinación con el calendario del colegio requiere una integración posterior.
+
 ## Qué guarda la base de datos
 
 La base activa es **SQLite**. El JSON del repositorio permite inspeccionar los datos sintéticos. La relación clave es **canal y representante verificado → alumno → registro escolar**.

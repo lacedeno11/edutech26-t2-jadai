@@ -11,6 +11,7 @@ from aprendizaje import (
     consultar_temas_de_clase, normalizar, recomendar_refuerzo,
 )
 from contextlib import closing
+import agenda
 import luna
 
 ZONA=ZoneInfo('America/Guayaquil')
@@ -45,6 +46,16 @@ def respuesta(db,id,nombre,q,hoy,representante=None, *, whatsapp=False, salida=N
         return menu(representante, nombre)
     if whatsapp and pregunta.strip() and len(pregunta) <= 2000:
         chat = (salida["telefonoColegio"], firmar(salida["destinatario"])) if salida else None
+        ahora = datetime.now(ZONA)
+        clave_agenda = (*chat, id) if chat else None
+        if clave_agenda:
+            try:
+                cita = agenda.atender(db, clave_agenda, q, ahora)
+            except sqlite3.Error:
+                cita = ("La agenda está temporalmente fuera de servicio. Vuelve a intentarlo."
+                        if agenda.PEDIR.search(q) or q.strip() in ("1", "2", "3", "confirmo") else None)
+            if cita:
+                return cita
         consulta_docente = "profe de " + q if chat and materia_pendiente(chat, q) else q
         perfil = perfil_para_whatsapp(db, id, consulta_docente)
         if perfil:
@@ -52,6 +63,11 @@ def respuesta(db,id,nombre,q,hoy,representante=None, *, whatsapp=False, salida=N
                 pedir_materia(chat)
             if "texto" in perfil:
                 return perfil["texto"]
+            if clave_agenda:
+                try:
+                    agenda.recordar(clave_agenda, perfil["docente"], ahora)
+                except sqlite3.Error:
+                    pass
             pide_redes = re.search(r"\b(redes|instagram|linkedin|facebook|huella|portafolio)\b", q)
             if pide_redes:
                 descripcion = "El colegio publica su trayectoria y proyectos en la ficha profesional de la demo. No hay redes personales verificadas en el directorio."
@@ -63,7 +79,7 @@ def respuesta(db,id,nombre,q,hoy,representante=None, *, whatsapp=False, salida=N
                 salida["imagenDocente"] = perfil["imagen"]
             return (f'*{perfil["docente"]} · {perfil["materia"]}*\n'
                     f'{descripcion[:650]}\n\nPerfil profesional: {perfil["perfil"]}\n'
-                    'Docente ficticio · retrato ilustrado.')
+                    'Docente ficticio · retrato ilustrado.\nPara ver horarios disponibles escribe «quiero una cita». ')
         registros = {tema: resolver(db, id, "El estudiante", tema, hoy) for tema in FUENTES}
         # Eliminar el nombre del alumno de la pregunta antes de enviarla al modelo.
         pregunta_modelo = re.sub(r"\b" + re.escape(normalizar(nombre)) + r"\b",
