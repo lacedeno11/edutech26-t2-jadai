@@ -1,7 +1,7 @@
 """API interna de la demo. Resuelve el vínculo en cada lectura y usa datos sintéticos."""
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 import json, os, re, sqlite3, hmac
 from inicializar import firmar
 from boletin import resumen
@@ -11,6 +11,7 @@ from aprendizaje import (
     consultar_temas_de_clase, normalizar, recomendar_refuerzo,
 )
 from contextlib import closing
+import luna
 
 ZONA=ZoneInfo('America/Guayaquil')
 def dia_corto(d): return d.strftime('%d/%m')
@@ -28,13 +29,32 @@ def menu(representante, alumno):
     )
 
 
-def respuesta(db,id,nombre,q,hoy,representante=None):
+# Consultas de solo lectura disponibles para contextualizar la respuesta.
+FUENTES = ("notas", "promedio", "asistencia hoy", "asistencia ayer",
+           "tareas hoy", "tareas manana", "paginas", "libros", "temas en clase",
+           "temas para reforzar", "quienes son todos sus profesores", "resumen de la semana")
+
+
+def respuesta(db,id,nombre,q,hoy,representante=None, *, whatsapp=False):
+    pregunta = q
     q=normalizar(q)
     otro=db.execute('SELECT nombre FROM alumnos WHERE id<>?',(id,)).fetchall()
     if any(re.search(r'\b'+re.escape(normalizar(r[0]))+r'\b',q) for r in otro):
         return 'Solo puedes consultar los registros de tu familia.'
     if re.fullmatch(r"(?:hola|buenos dias|buenas tardes|buenas noches|buenas|menu)(?:[,!¡. ]*hola)?[!¡?. ]*", q.strip(" ¡!¿?")):
         return menu(representante, nombre)
+    if whatsapp and pregunta.strip() and len(pregunta) <= 2000:
+        registros = {tema: resolver(db, id, "El estudiante", tema, hoy) for tema in FUENTES}
+        # Eliminar el nombre del alumno de la pregunta antes de enviarla al modelo.
+        pregunta_modelo = re.sub(r"\b" + re.escape(normalizar(nombre)) + r"\b",
+                                 "el estudiante", normalizar(pregunta))
+        texto = luna.responder(pregunta_modelo, hoy, registros)
+        if texto:
+            return texto
+    return resolver(db, id, nombre, q, hoy)
+
+
+def resolver(db, id, nombre, q, hoy):
     materia = materia_solicitada(q)
     pide_paginas = bool(re.search(r"\b(paginas?|pags?|capitulos?)\b", q))
     pide_libros = bool(re.search(r"\b(libros?|textos? escolares)\b", q))
@@ -79,7 +99,7 @@ def respuesta(db,id,nombre,q,hoy,representante=None):
     ficha_docente = consultar_docentes(db, id, nombre, q, materia)
     if ficha_docente is not None:
         return ficha_docente
-    if any(x in q for x in ('asist','falto','falta','ausen','vino','fue a clase','por que')):
+    if any(x in q for x in ('asist','falto','falta','ausen','vino','fue a clase')):
         dia=hoy-timedelta(days=1) if 'ayer' in q else hoy
         rows=db.execute('SELECT hora,materia,estado,motivo FROM asistencia WHERE alumno=? AND dia=? ORDER BY hora',(id,dia.isoformat())).fetchall()
         if not rows:return f'{nombre} · {dia_corto(dia)}: sin registro de asistencia.'
@@ -146,7 +166,7 @@ class API(BaseHTTPRequestHandler):
                 result={'telefonoColegio':canal,'destinatario':num,'autorizado':bool(row)}
                 if self.path.endswith('/vinculo'):
                     result['mediaId']=data.get('mediaId') if row else None
-                else: result['texto']=respuesta(db,row[0],row[1],q,datetime.now(ZONA).date(),row[2]) if row else 'Este número no está vinculado. Consulta con el colegio para activar el acceso.'
+                else: result['texto']=respuesta(db,row[0],row[1],q,datetime.now(ZONA).date(),row[2],whatsapp=True) if row else 'Este número no está vinculado. Consulta con el colegio para activar el acceso.'
         except (KeyError,TypeError,ValueError):return self.send_error(400)
         body=json.dumps(result,ensure_ascii=False).encode();self.send_response(200);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
-if __name__=='__main__':HTTPServer(('0.0.0.0',5695),API).serve_forever()
+if __name__=='__main__':ThreadingHTTPServer(('0.0.0.0',5695),API).serve_forever()

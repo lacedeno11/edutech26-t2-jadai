@@ -49,6 +49,7 @@ flowchart LR
     flujoWeb -->|"Consultar familia de prueba"| escolar
     flujoWeb -->|"Transcribir audio"| voz
 
+    escolar <-->|"Redacción para WhatsApp con registros del alumno"| luna["OpenAI · GPT-6 Luna Fast"]
     flujoWhatsApp -->|"Enviar respuesta"| meta
     flujoWeb -->|"Devolver respuesta"| web
 ```
@@ -63,6 +64,7 @@ sequenceDiagram
     participant E as API escolar
     participant W as Whisper en AWS
     participant D as SQLite
+    participant L as GPT-6 Luna Fast
 
     Padre->>Meta: Envía una nota de voz
     Meta->>N: Entrega el evento con remitente, canal e ID del audio
@@ -76,12 +78,38 @@ sequenceDiagram
     N->>E: Consulta con el remitente verificado y la pregunta
     E->>D: Lee los registros de ese alumno
     D-->>E: Devuelve los datos escolares
+    E->>L: Envía pregunta, fecha y registros sintéticos del alumno vinculado
+    alt Luna responde a tiempo
+        L-->>E: Devuelve la respuesta breve en español
+    else Error o espera agotada
+        E->>E: Prepara la respuesta con la lógica local
+    end
     E-->>N: Devuelve la respuesta preparada
     N->>Meta: Envía la respuesta al mismo chat
     Meta-->>Padre: Entrega el mensaje
 ```
 
-El texto entra directamente a la API escolar. Allí se valida el vínculo y la consulta antes de leer los registros. Un número sin vínculo recibe instrucciones para activarlo. La transcripción corre en AWS con **faster-whisper Tiny** y reintenta con **Base** cuando la primera lectura carece de vocabulario reconocido por el bot. Las respuestas escolares se construyen con reglas y registros de SQLite. [Flujo de WhatsApp](n8n/aula-cloud-consultas.json) · [Flujo web](n8n/demo-web.json) · [Código de transcripción](src/transcribir_audio.py)
+El texto entra directamente a la API escolar. Allí se valida el vínculo y la consulta antes de leer los registros. Un número sin vínculo recibe instrucciones para activarlo. La transcripción corre en AWS con **faster-whisper Tiny** y reintenta con **Base** cuando la primera lectura carece de vocabulario reconocido por el bot. Para WhatsApp, el servicio consulta SQLite por alumno vinculado y usa GPT-6 Luna con prioridad rápida para redactar la respuesta. Si el modelo no responde a tiempo, la consulta usa el componente local. La demo web conserva su respuesta local. [Flujo de WhatsApp](n8n/aula-cloud-consultas.json) · [Flujo web](n8n/demo-web.json) · [Código de transcripción](src/transcribir_audio.py)
+
+### Prueba por WhatsApp y tiempos de respuesta
+
+El 28 de noviembre de 2026 se envió esta pregunta desde WhatsApp al número de prueba de Aula JADAI, con el alumno ficticio Jaime.
+
+> Si hoy solo tenemos diez minutos para repasar con Jaime, ¿qué tema y qué páginas nos recomiendas?
+
+Respuesta recibida en el mismo chat:
+
+> Recomiendo repasar la suma de fracciones con distinto denominador en *Matemáticas en práctica*, págs. 42–45. Es una tarea asignada hoy y se revisa mañana.
+
+| Medición | Resultado | Cómo se obtuvo |
+| --- | --- | --- |
+| Pregunta y respuesta en WhatsApp | 8,55 s | Diferencia entre las marcas de los dos mensajes en el chat. Una prueba de texto. |
+| Preparación de los 12 grupos de registros en SQLite | 4,8 / 1,6 / 1,6 ms | Tres repeticiones posteriores desde el servidor escolar. |
+| Petición a Luna desde el servidor hasta recibir la respuesta | 2,06 / 1,34 / 1,03 s | Las mismas tres repeticiones, con el contexto escolar y sin envío por WhatsApp. |
+
+El historial de n8n no mostró una ejecución guardada para el intercambio original. La instrumentación del flujo enlaza los acuses de Meta con el inicio de las notas de voz. Para atribuir la demora de un mensaje de **texto**, queda pendiente registrar también su entrada en n8n, el final de la consulta escolar y el acuse de entrega de Meta. Las repeticiones internas no permiten reconstruir esos tramos del envío original.
+
+El servicio solicita `gpt-6-luna` con `service_tier=priority` (la prueba de API devolvió `fast`) y `store=false`. La espera de lectura configurada es de 3,4 s. La clave se configura en el servidor mediante `OPENAI_API_KEY` o un archivo privado montado en el servicio. [Integración con Luna](src/colegio/luna.py) · [Consulta por alumno autorizado](src/colegio/consultas.py)
 
 ## Control de acceso y protección de datos
 
