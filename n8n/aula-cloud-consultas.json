@@ -1,0 +1,527 @@
+{
+  "name": "Aula JADAI · WhatsApp y voz en AWS",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "id": "d58d9a7c-2119-40b4-99b9-f3971c9ff648",
+      "name": "Mensaje de WhatsApp",
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        -208
+      ],
+      "webhookId": "1f3dc32a-e2df-4bd2-b138-de9f237990eb"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0818526d-daba-4914-bdfd-6be3dd744a0b",
+              "name": "idTelefonoMeta",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "d9ccd872-ab24-4e28-8fa1-28f0e0ed3313",
+      "name": "Configurar números de prueba",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -240,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const out=[];\nfor (const {json:e} of $input.all()) {\n const colegio=String(e.idTelefonoMeta || '');\n if (!/^\\d+$/.test(colegio) || e.metadata?.phone_number_id!==colegio) continue;\n for (const m of e.messages || []) {\n  if (!m.id || m.type!=='text' || !/^\\d+$/.test(m.from)) continue;\n  out.push({json:{telefonoColegio:colegio,destinatario:m.from,pregunta:m.text?.body || ''}});\n }\n}\nreturn out;"
+      },
+      "id": "c3088ffc-d59a-4237-81e8-f0dcaa6d65bd",
+      "name": "Consultar directorio ficticio",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "={{ $json.telefonoColegio }}",
+        "recipientPhoneNumber": "={{ $json.destinatario }}",
+        "textBody": "={{ $json.texto }}",
+        "additionalFields": {}
+      },
+      "id": "caa4ede6-dedb-426a-b6d7-6cfba5b6fc87",
+      "name": "Responder al mismo chat",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        2032,
+        -208
+      ],
+      "webhookId": "58b7692a-b5c4-40bf-bf70-ce049a37beb7"
+    },
+    {
+      "parameters": {
+        "jsCode": "const out=[];\nfor (const {json:e} of $input.all()) {\n const colegio=String(e.idTelefonoMeta || '');\n if (!/^\\d+$/.test(colegio) || e.metadata?.phone_number_id!==colegio) continue;\n for (const m of e.messages || []) {\n  if (!m.id || m.type!=='audio' || !/^\\d+$/.test(m.from)) continue;\n  out.push({json:{telefonoColegio:colegio,destinatario:m.from,mediaId:m.audio?.id || null}});\n }\n}\nreturn out;"
+      },
+      "id": "37dfc8e8-c81b-4a8f-8f83-3d20d3dc73a6",
+      "name": "Validar remitente de la nota",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -16,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().filter(item=>item.json.autorizado && item.json.mediaId);"
+      },
+      "id": "048c8166-ecfe-44a6-9a4c-c2295d314d50",
+      "name": "Descargar solo audio autorizado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "media",
+        "operation": "mediaUrlGet",
+        "mediaGetId": "={{ $json.mediaId }}"
+      },
+      "id": "07243c81-bc34-4c9a-b12d-d781923d7ce2",
+      "name": "Resolver archivo en Meta",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        432,
+        48
+      ],
+      "webhookId": "71531727-d633-44a9-b7be-a677ceed2180"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(({json},i)=>{\n  if(!/^https:\\/\\/lookaside\\.fbsbx\\.com\\//.test(json.url||'')) throw new Error('Origen de medios inesperado');\n  return {json:{url:json.url},pairedItem:{item:i}};\n});"
+      },
+      "id": "8253437d-f8de-4aca-9b9d-06dd24a5d7a7",
+      "name": "Validar URL de medios",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "whatsAppApi",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "id": "5cada883-4428-4768-842c-623f4fc17f56",
+      "name": "Descargar audio de WhatsApp",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        864,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://voz-edutech.services.jadai.si/transcribir",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "8b33fcb6-9390-4f3d-8ead-1a76d4ffea23",
+      "name": "Transcribir audio en español",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1088,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(({json},i)=>({json:{...$('Descargar solo audio autorizado').itemMatching(i).json,pregunta:json.pregunta},pairedItem:{item:i}}));"
+      },
+      "id": "e64fd7ae-f240-441f-ad71-ce6451c7062f",
+      "name": "Usar vínculo verificado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1312,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(({json},i)=>({json:{telefonoColegio:json.telefonoColegio,destinatario:json.destinatario,texto:json.texto},pairedItem:{item:i}}));"
+      },
+      "id": "3d727829-fb8f-4e5e-ba01-149d38af57fe",
+      "name": "Respuesta para proyectar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1744,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().filter(i=>!i.json.autorizado || !i.json.mediaId).map(({json})=>({json:{telefonoColegio:json.telefonoColegio,destinatario:json.destinatario,texto:'No puedo procesar esta nota. Verifica la vinculación con el colegio.'}}));"
+      },
+      "id": "602bc3ad-6bae-4247-870a-885c2a8cdd0b",
+      "name": "Responder a número sin vínculo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        336
+      ]
+    },
+    {
+      "id": "3b3b2d5e-2863-4432-aa9c-559288fbe29b",
+      "name": "Medir envío del audio",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3030,
+        180
+      ],
+      "parameters": {
+        "jsCode": "const entrada = $('Mensaje de WhatsApp').all().flatMap(i=>i.json.messages || []).filter(m=>m.type==='audio');\nif(entrada.length!==1 || !$('Respuesta para proyectar').isExecuted) return [];\nconst momento=Number(entrada[0].timestamp);\nif(!Number.isSafeInteger(momento)) return [];\nreturn $input.all().flatMap(({json})=>(json.messages || []).filter(m=>m.id).map(m=>({json:{tipo:'envio',mensaje:m.id,momento}})));",
+        "mode": "runOnceForAllItems"
+      }
+    },
+    {
+      "id": "02f96acd-3e76-42bc-b61d-21e9694f2388",
+      "name": "Leer acuses de Meta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        580,
+        -360
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().flatMap(({json})=>(json.statuses || []).filter(s=>s.id && ['sent','delivered','read','failed'].includes(s.status)).map(s=>({json:{tipo:s.status,mensaje:s.id,momento:Number(s.timestamp)}})));",
+        "mode": "runOnceForAllItems"
+      }
+    },
+    {
+      "id": "3fd00122-2b35-457e-844f-7e2b1a90f297",
+      "name": "Registrar solo tiempos",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3280,
+        100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://voz-edutech.services.jadai.si/medicion",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 3000
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "37c364d3-19be-46dd-b039-2edb489d6f59",
+      "name": "Comprobar vínculo en el colegio",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        670,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://voz-edutech.services.jadai.si/escolar/vinculo",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 5000
+        }
+      }
+    },
+    {
+      "id": "50072ed9-7aa6-4254-9f36-a70eb3242977",
+      "name": "Leer registros del colegio",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2240,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://voz-edutech.services.jadai.si/escolar/consulta",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 5000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Mensaje de WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "Configurar números de prueba",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Leer acuses de Meta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configurar números de prueba": {
+      "main": [
+        [
+          {
+            "node": "Consultar directorio ficticio",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Validar remitente de la nota",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descargar solo audio autorizado": {
+      "main": [
+        [
+          {
+            "node": "Resolver archivo en Meta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolver archivo en Meta": {
+      "main": [
+        [
+          {
+            "node": "Validar URL de medios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar URL de medios": {
+      "main": [
+        [
+          {
+            "node": "Descargar audio de WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descargar audio de WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "Transcribir audio en español",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribir audio en español": {
+      "main": [
+        [
+          {
+            "node": "Usar vínculo verificado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respuesta para proyectar": {
+      "main": [
+        [
+          {
+            "node": "Responder al mismo chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder a número sin vínculo": {
+      "main": [
+        [
+          {
+            "node": "Responder al mismo chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder al mismo chat": {
+      "main": [
+        [
+          {
+            "node": "Medir envío del audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Medir envío del audio": {
+      "main": [
+        [
+          {
+            "node": "Registrar solo tiempos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer acuses de Meta": {
+      "main": [
+        [
+          {
+            "node": "Registrar solo tiempos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar directorio ficticio": {
+      "main": [
+        [
+          {
+            "node": "Leer registros del colegio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar remitente de la nota": {
+      "main": [
+        [
+          {
+            "node": "Comprobar vínculo en el colegio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comprobar vínculo en el colegio": {
+      "main": [
+        [
+          {
+            "node": "Descargar solo audio autorizado",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Responder a número sin vínculo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Usar vínculo verificado": {
+      "main": [
+        [
+          {
+            "node": "Leer registros del colegio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer registros del colegio": {
+      "main": [
+        [
+          {
+            "node": "Respuesta para proyectar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none"
+  },
+  "active": false
+}

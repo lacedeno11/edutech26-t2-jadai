@@ -1,0 +1,415 @@
+{
+  "name": "JADAI · ensayo WhatsApp para representantes",
+  "nodes": [
+    {
+      "id": "29978762-5cc7-4a3b-a163-c61d665a6491",
+      "name": "Mensaje de WhatsApp",
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "webhookId": "28c5d780-474e-4873-8900-6220de6c0f18"
+    },
+    {
+      "id": "abff9fb4-2c1c-4b28-93a2-4cd278a8d4ac",
+      "name": "Configurar números de prueba",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        230,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0818526d-daba-4914-bdfd-6be3dd744a0b",
+              "name": "idTelefonoMeta",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "f821d0a7-271d-470d-9677-f417ba6242fe",
+              "name": "whatsappRepresentante",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "861b3f4f-c740-434c-9c02-021e629b6972",
+              "name": "whatsappJandony",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "04f22fc8-77ea-4196-a2a1-2bf5989eb19d",
+              "name": "whatsappCristian",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "1665fbf6-b3e8-464e-853e-d5925dc21a97",
+      "name": "Consultar directorio ficticio",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Directorio ficticio del ensayo. La vinculación la configura el equipo en el nodo anterior.\nconst respuestas = [];\nfor (const { json: evento } of $input.all()) {\n  const telefonoColegio = String(evento.idTelefonoMeta || '').trim();\n  const padre = String(evento.whatsappRepresentante || '').replace(/^\\+/, '').trim();\n  if (!/^\\d+$/.test(telefonoColegio) || evento.metadata?.phone_number_id !== telefonoColegio) continue;\n  for (const mensaje of evento.messages || []) {\n    if (mensaje.type !== 'text' || !mensaje.id || !/^\\d+$/.test(mensaje.from)) continue;\n    let texto = 'Este número no está vinculado. Consulta con el colegio para activar el acceso.';\n    if (mensaje.from === padre) {\n      const pregunta = String(mensaje.text?.body || '').trim().toLowerCase();\n      if (pregunta === 'luna') {\n        texto = 'Demo · Luna, noviembre: Diseño 9/10, Matemáticas 8/10, Comunicación 10/10.';\n      } else if (pregunta === 'mateo') {\n        texto = 'Demo · Mateo figura presente en Matemáticas a las 08:00 del 27 de noviembre.';\n      } else {\n        texto = 'Hola, Andrés. ¿Qué registro de prueba quieres consultar? Responde Luna para notas o Mateo para asistencia.';\n      }\n    }\n    respuestas.push({json: {telefonoColegio, destinatario: mensaje.from, texto}});\n  }\n}\nreturn respuestas;"
+      }
+    },
+    {
+      "id": "36c395b8-eb8e-46ec-949e-ffc2dc9ad157",
+      "name": "Responder al mismo chat",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        2500,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "phoneNumberId": "={{ $json.telefonoColegio }}",
+        "recipientPhoneNumber": "={{ $json.destinatario }}",
+        "messageType": "text",
+        "textBody": "={{ $json.texto }}",
+        "additionalFields": {}
+      }
+    },
+    {
+      "id": "a17e4a03-06b1-4d1c-bade-f38edbbabdcf",
+      "name": "Validar remitente de la nota",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const out=[];\nfor (const {json:e} of $input.all()) {\n  const colegio=String(e.idTelefonoMeta || '').trim();\n  if (!/^\\d+$/.test(colegio) || e.metadata?.phone_number_id !== colegio) continue;\n  const familias = [[e.whatsappJandony,'EST-B'],[e.whatsappCristian,'EST-A']];\n  for(const m of e.messages || []) {\n    if(m.type!=='audio' || !m.id || !/^\\d+$/.test(m.from)) continue;\n    const vinculos=familias.filter(([num])=>String(num||'').trim().replace(/^\\+/,'')===m.from);\n    const autorizado=vinculos.length===1;\n    out.push({json:{telefonoColegio:colegio,destinatario:m.from,autorizado,hijoId:autorizado?vinculos[0][1]:null,mediaId:autorizado && /^\\d+$/.test(m.audio?.id||'')?m.audio.id:null}});\n  }\n}\nreturn out;"
+      },
+      "position": [
+        450,
+        260
+      ]
+    },
+    {
+      "id": "e5f19d7f-2348-41e2-be6b-5ba91c5aca78",
+      "name": "Descargar solo audio autorizado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return $input.all().filter(item=>item.json.autorizado && item.json.mediaId);"
+      },
+      "position": [
+        670,
+        260
+      ]
+    },
+    {
+      "id": "56b7676a-8df5-469c-b920-544b993bfb98",
+      "name": "Resolver archivo en Meta",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "media",
+        "operation": "mediaUrlGet",
+        "mediaGetId": "={{ $json.mediaId }}"
+      },
+      "position": [
+        890,
+        260
+      ]
+    },
+    {
+      "id": "787b7ff1-9850-4726-b00b-b5de2c799726",
+      "name": "Validar URL de medios",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return $input.all().map(({json},i)=>{\n  if(!/^https:\\/\\/lookaside\\.fbsbx\\.com\\//.test(json.url||'')) throw new Error('Origen de medios inesperado');\n  return {json:{url:json.url},pairedItem:{item:i}};\n});"
+      },
+      "position": [
+        1110,
+        260
+      ]
+    },
+    {
+      "id": "386d08ce-7f7f-461d-81a6-9fd060d2d15f",
+      "name": "Descargar audio de WhatsApp",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "whatsAppApi",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "position": [
+        1330,
+        260
+      ]
+    },
+    {
+      "id": "dc8f4549-8764-41b3-8ea1-0c73d91a0bfd",
+      "name": "Transcribir audio en español",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5686/transcribir",
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "position": [
+        1550,
+        260
+      ]
+    },
+    {
+      "id": "18f4de7d-0c25-4e63-89b8-a05f9e04daf2",
+      "name": "Usar vínculo verificado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return $input.all().map(({json},i)=>({json:{...$('Descargar solo audio autorizado').itemMatching(i).json,pregunta:json.pregunta},pairedItem:{item:i}}));"
+      },
+      "position": [
+        1770,
+        260
+      ]
+    },
+    {
+      "id": "1e788df2-4470-473b-8bc3-27abf9982470",
+      "name": "Consultar semana autorizada",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1990,
+        260
+      ],
+      "parameters": {
+        "jsCode": "// Semana ficticia del guion. Los registros de ensayo se consultan por hijo autorizado.\nconst semana = {\n  'EST-B': { asistencia: 'Asistió toda la semana.', tareas: 'Tiene una tarea pendiente de Matemáticas', logro: 'destacó en Ciencias', actividad: 'fracciones', horario: 'miércoles de 15:00 a 16:00' },\n  'EST-A': { asistencia: 'Jaime registra faltas esta semana.', tareas: 'Tiene tareas pendientes', logro: '', actividad: '', horario: '' }\n};\nreturn $input.all().map(({json},i) => {\n  const registro = json.autorizado ? semana[json.hijoId] : null;\n  return {json: {...json, registro: registro || null},pairedItem:{item:i}};\n});"
+      }
+    },
+    {
+      "id": "d8900aa3-fe72-40cb-b9a2-c4d1b7921be2",
+      "name": "Respuesta para proyectar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2210,
+        260
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(({json},i) => {\n  const q = String(json.pregunta || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();\n  const r = json.registro;\n  let respuesta = 'Este número no está vinculado. Consulta con el colegio para activar el acceso.';\n  if (r) {\n    if (q.includes('jaime') && json.hijoId !== 'EST-A') {\n      respuesta = 'Solo puedes consultar los registros de tu familia.';\n    } else if (q.includes('horario')) {\n      respuesta = r.horario ? 'La profesora de Matemáticas atiende los ' + r.horario + '.' : 'Consulta el horario con coordinación.';\n    } else if (q.includes('ayud') || q.includes('actividad')) {\n      respuesta = r.actividad ? 'La actividad pendiente es sobre ' + r.actividad + '. ¿Quieres consultar el horario de atención de su profesora?' : 'El tutor puede indicarte cómo acompañarlo. Comunícate con coordinación.';\n    } else if (q.includes('semana') || q.includes('como va')) {\n      respuesta = r.asistencia + ' ' + r.tareas + (r.logro ? ' y ' + r.logro : '') + '.';\n    } else {\n      respuesta = 'Puedes preguntar cómo va tu hijo esta semana, cómo ayudarlo o cuál es el horario de atención.';\n    }\n  }\n  return {json:{telefonoColegio:json.telefonoColegio,destinatario:json.destinatario,texto:respuesta},pairedItem:{item:i}};\n});"
+      }
+    },
+    {
+      "id": "a42192b4-79b7-4cc3-9c18-2aea73d9254f",
+      "name": "Responder a número sin vínculo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return $input.all().filter(i=>!i.json.autorizado || !i.json.mediaId).map(({json})=>({json:{telefonoColegio:json.telefonoColegio,destinatario:json.destinatario,texto:'No puedo procesar esta nota. Verifica la vinculación con el colegio.'}}));"
+      },
+      "position": [
+        1350,
+        550
+      ]
+    }
+  ],
+  "connections": {
+    "Mensaje de WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "Configurar números de prueba",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configurar números de prueba": {
+      "main": [
+        [
+          {
+            "node": "Consultar directorio ficticio",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Validar remitente de la nota",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar directorio ficticio": {
+      "main": [
+        [
+          {
+            "node": "Responder al mismo chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar remitente de la nota": {
+      "main": [
+        [
+          {
+            "node": "Descargar solo audio autorizado",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Responder a número sin vínculo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descargar solo audio autorizado": {
+      "main": [
+        [
+          {
+            "node": "Resolver archivo en Meta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolver archivo en Meta": {
+      "main": [
+        [
+          {
+            "node": "Validar URL de medios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar URL de medios": {
+      "main": [
+        [
+          {
+            "node": "Descargar audio de WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descargar audio de WhatsApp": {
+      "main": [
+        [
+          {
+            "node": "Transcribir audio en español",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribir audio en español": {
+      "main": [
+        [
+          {
+            "node": "Usar vínculo verificado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Usar vínculo verificado": {
+      "main": [
+        [
+          {
+            "node": "Consultar semana autorizada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar semana autorizada": {
+      "main": [
+        [
+          {
+            "node": "Respuesta para proyectar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respuesta para proyectar": {
+      "main": [
+        [
+          {
+            "node": "Responder al mismo chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder a número sin vínculo": {
+      "main": [
+        [
+          {
+            "node": "Responder al mismo chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "pinData": {}
+}

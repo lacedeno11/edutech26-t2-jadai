@@ -1,0 +1,6 @@
+**
+!src/
+!src/transcribir_audio.py
+!deploy/
+!deploy/demo/
+!deploy/demo/Dockerfile.asr

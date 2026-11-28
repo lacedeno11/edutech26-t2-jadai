@@ -1,0 +1,10 @@
+FROM python:3.12-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libgomp1 && rm -r /var/lib/apt/lists/*
+RUN pip install --no-cache-dir faster-whisper==1.2.1
+RUN python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-tiny', revision='d90ca5fe260221311c53c58e660288d3deb8d356', local_dir='/opt/model', allow_patterns=['model.bin','tokenizer.json','config.json','vocabulary.*','preprocessor_config.json'])"
+RUN python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-base', revision='ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66', local_dir='/opt/model-base', allow_patterns=['model.bin','tokenizer.json','config.json','vocabulary.*','preprocessor_config.json'])"
+WORKDIR /app
+COPY --chmod=644 src/transcribir_audio.py /app/src/transcribir_audio.py
+ENV ASR_ENGINE=faster-whisper ASR_MODEL=/opt/model ASR_FALLBACK_MODEL=/opt/model-base ASR_LISTEN=0.0.0.0 ASR_PORT=5686 HF_HUB_OFFLINE=1
+USER 65534:65534
+ENTRYPOINT ["python", "/app/src/transcribir_audio.py"]

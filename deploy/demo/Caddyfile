@@ -1,0 +1,12 @@
+{$DEMO_HOST} {
+    @meta {
+        method GET POST
+        path /webhook/28c5d780-474e-4873-8900-6220de6c0f18/webhook
+    }
+    handle @meta {
+        reverse_proxy n8n:5678
+    }
+    handle {
+        respond 404
+    }
+}

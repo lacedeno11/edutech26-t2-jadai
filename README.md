@@ -27,9 +27,19 @@ Ese hallazgo orientó el prototipo. Después de consultar las notas, un padre pu
 
 ![Recorrido propuesto del mensaje entre WhatsApp, n8n y la fuente escolar](docs/arquitectura.png)
 
-## Estado de la demo
+## Demo interactiva
 
-Prototipo de conversación con datos ficticios. La vista de n8n anima una ejecución simulada. La conexión real a WhatsApp y los adaptadores de datos están pendientes de implementación.
+[Probar la demo web](https://jadai-aula-demo.lacedeno.chatgpt.site). Elige la familia de Jaime o Martín y envía una pregunta escrita o una nota de voz con el micrófono. Hay preguntas sugeridas para explorar notas, tareas, temas, refuerzo y docentes. Los perfiles son ficticios.
+
+La interfaz simula la conversación de WhatsApp. Los mensajes pasan por el flujo [demo-web.json](n8n/demo-web.json), que consulta un servicio escolar y su base SQLite de prueba en AWS. El audio pasa por el servicio de transcripción antes de consultar la misma base. El reconocimiento y las respuestas pueden fallar o no entender una pregunta. La entrega real por WhatsApp usa un flujo independiente.
+
+### Ejecutar y probar
+
+Para probar la web publicada basta un navegador con conexión. Para grabar, permite el micrófono, pulsa el botón para comenzar y vuelve a pulsarlo para enviar. Para revisar la interfaz local abre `track2/demo-web/index.html` mediante un servidor HTTP, por ejemplo `python3 -m http.server 8000` desde la raíz, y visita `/track2/demo-web/`. La interfaz local usa los endpoints publicados de n8n.
+
+Para replicar el backend importa `n8n/demo-web.json`, configura una credencial `httpHeaderAuth` con `Authorization: Bearer <ASR_BEARER>`, ajusta las URL de los servicios y publica el flujo. Los servicios necesitan la base inicializada por `src/colegio/inicializar.py`, `ASR_BEARER` y el servicio de transcripción descrito en `deploy/demo/`. El archivo de datos sintéticos se describe en [data/README.md](data/README.md). La exportación omite credenciales y se deben configurar antes de activar el flujo.
+
+El servicio escolar responde con consultas y reglas deterministas. El servicio de voz usa faster-whisper tiny con base como respaldo en la configuración desplegada. La demo no mide una mejora real de aprendizaje ni sustituye pruebas con familias.
 
 ## Equipo
 

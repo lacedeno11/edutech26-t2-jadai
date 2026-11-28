@@ -1,0 +1,38 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.49.8
+    restart: unless-stopped
+    ports: ["127.0.0.1:5678:5678"]
+    volumes: ["n8n_data:/home/node/.n8n"]
+    environment:
+      N8N_WEBHOOK_URL: https://${DEMO_HOST:?Define DEMO_HOST}/
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Usa un secreto de la instancia}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      EXECUTIONS_DATA_SAVE_ON_ERROR: none
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+      EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS: "false"
+    networks: [entrada,voz]
+  voz:
+    build:
+      context: ../..
+      dockerfile: deploy/demo/Dockerfile.asr
+    restart: unless-stopped
+    networks: [voz]
+  gateway:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80","443:443"]
+    environment:
+      DEMO_HOST: ${DEMO_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls:/data
+      - caddy_config:/config
+    networks: [entrada]
+networks:
+  entrada: {}
+  voz: {internal: true}
+volumes:
+  n8n_data: {}
+  tls: {}
+  caddy_config: {}

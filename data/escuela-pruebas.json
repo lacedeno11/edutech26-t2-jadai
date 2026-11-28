@@ -1,0 +1,702 @@
+{
+  "alumnos": [
+    {
+      "id": "EST-A",
+      "nombre": "Jaime"
+    },
+    {
+      "id": "EST-B",
+      "nombre": "Martín"
+    }
+  ],
+  "cortes": [
+    {
+      "id": "Corte de noviembre",
+      "fecha": "2026-11-28"
+    }
+  ],
+  "notas": [
+    {
+      "alumno": "EST-A",
+      "corte": "Corte de noviembre",
+      "materia": "Matemáticas",
+      "actividad": "Fracciones",
+      "puntaje": 7.0
+    },
+    {
+      "alumno": "EST-A",
+      "corte": "Corte de noviembre",
+      "materia": "Matemáticas",
+      "actividad": "Problemas",
+      "puntaje": 8.0
+    },
+    {
+      "alumno": "EST-A",
+      "corte": "Corte de noviembre",
+      "materia": "Ciencias",
+      "actividad": "Laboratorio",
+      "puntaje": 9.0
+    },
+    {
+      "alumno": "EST-A",
+      "corte": "Corte de noviembre",
+      "materia": "Ciencias",
+      "actividad": "Proyecto",
+      "puntaje": 8.0
+    },
+    {
+      "alumno": "EST-A",
+      "corte": "Corte de noviembre",
+      "materia": "Lengua",
+      "actividad": "Lectura",
+      "puntaje": 9.0
+    },
+    {
+      "alumno": "EST-A",
+      "corte": "Corte de noviembre",
+      "materia": "Lengua",
+      "actividad": "Exposición",
+      "puntaje": 10.0
+    },
+    {
+      "alumno": "EST-B",
+      "corte": "Corte de noviembre",
+      "materia": "Matemáticas",
+      "actividad": "Fracciones",
+      "puntaje": 8.0
+    },
+    {
+      "alumno": "EST-B",
+      "corte": "Corte de noviembre",
+      "materia": "Matemáticas",
+      "actividad": "Problemas",
+      "puntaje": 9.0
+    },
+    {
+      "alumno": "EST-B",
+      "corte": "Corte de noviembre",
+      "materia": "Ciencias",
+      "actividad": "Laboratorio",
+      "puntaje": 10.0
+    },
+    {
+      "alumno": "EST-B",
+      "corte": "Corte de noviembre",
+      "materia": "Ciencias",
+      "actividad": "Proyecto",
+      "puntaje": 10.0
+    },
+    {
+      "alumno": "EST-B",
+      "corte": "Corte de noviembre",
+      "materia": "Lengua",
+      "actividad": "Lectura",
+      "puntaje": 8.0
+    },
+    {
+      "alumno": "EST-B",
+      "corte": "Corte de noviembre",
+      "materia": "Lengua",
+      "actividad": "Exposición",
+      "puntaje": 9.0
+    }
+  ],
+  "conducta": [
+    {
+      "alumno": "EST-A",
+      "corte": "Corte de noviembre",
+      "valoracion": "A"
+    },
+    {
+      "alumno": "EST-B",
+      "corte": "Corte de noviembre",
+      "valoracion": "B"
+    }
+  ],
+  "tareas": [
+    {
+      "alumno": "EST-A",
+      "titulo": "Guía de fracciones",
+      "materia": "Matemáticas",
+      "asignada": "2026-11-28",
+      "revision": "2026-11-29",
+      "estado": "pendiente"
+    },
+    {
+      "alumno": "EST-A",
+      "titulo": "Bitácora de lectura",
+      "materia": "Lengua",
+      "asignada": "2026-11-28",
+      "revision": "2026-12-01",
+      "estado": "pendiente"
+    },
+    {
+      "alumno": "EST-A",
+      "titulo": "Diagrama del ciclo del agua",
+      "materia": "Ciencias",
+      "asignada": "2026-11-27",
+      "revision": "2026-11-29",
+      "estado": "pendiente"
+    },
+    {
+      "alumno": "EST-B",
+      "titulo": "Práctica de fracciones",
+      "materia": "Matemáticas",
+      "asignada": "2026-11-28",
+      "revision": "2026-11-29",
+      "estado": "pendiente"
+    },
+    {
+      "alumno": "EST-A",
+      "titulo": "Entrevista sobre el cuidado del agua",
+      "materia": "Lengua",
+      "asignada": "2026-11-28",
+      "revision": "2026-11-30",
+      "estado": "pendiente"
+    },
+    {
+      "alumno": "EST-B",
+      "titulo": "Registro de semillas germinadas",
+      "materia": "Ciencias",
+      "asignada": "2026-11-28",
+      "revision": "2026-11-30",
+      "estado": "pendiente"
+    },
+    {
+      "alumno": "EST-B",
+      "titulo": "Reseña de una leyenda ecuatoriana",
+      "materia": "Lengua",
+      "asignada": "2026-11-28",
+      "revision": "2026-12-01",
+      "estado": "pendiente"
+    }
+  ],
+  "asistencia": [
+    {
+      "alumno": "EST-A",
+      "dia": "2026-11-23",
+      "hora": "08:00",
+      "materia": "Matemáticas",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-A",
+      "dia": "2026-11-23",
+      "hora": "10:00",
+      "materia": "Ciencias",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-A",
+      "dia": "2026-11-24",
+      "hora": "08:00",
+      "materia": "Matemáticas",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-A",
+      "dia": "2026-11-24",
+      "hora": "10:00",
+      "materia": "Ciencias",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-A",
+      "dia": "2026-11-25",
+      "hora": "08:00",
+      "materia": "Matemáticas",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-A",
+      "dia": "2026-11-25",
+      "hora": "10:00",
+      "materia": "Ciencias",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-A",
+      "dia": "2026-11-26",
+      "hora": "08:00",
+      "materia": "Matemáticas",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-A",
+      "dia": "2026-11-26",
+      "hora": "10:00",
+      "materia": "Ciencias",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-A",
+      "dia": "2026-11-27",
+      "hora": "08:00",
+      "materia": "Matemáticas",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-A",
+      "dia": "2026-11-27",
+      "hora": "10:00",
+      "materia": "Ciencias",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-A",
+      "dia": "2026-11-28",
+      "hora": "08:00",
+      "materia": "Matemáticas",
+      "estado": "ausente",
+      "motivo": "Permiso familiar registrado por Inspectoría."
+    },
+    {
+      "alumno": "EST-A",
+      "dia": "2026-11-28",
+      "hora": "10:00",
+      "materia": "Ciencias",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-B",
+      "dia": "2026-11-23",
+      "hora": "08:00",
+      "materia": "Matemáticas",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-B",
+      "dia": "2026-11-23",
+      "hora": "10:00",
+      "materia": "Ciencias",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-B",
+      "dia": "2026-11-24",
+      "hora": "08:00",
+      "materia": "Matemáticas",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-B",
+      "dia": "2026-11-24",
+      "hora": "10:00",
+      "materia": "Ciencias",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-B",
+      "dia": "2026-11-25",
+      "hora": "08:00",
+      "materia": "Matemáticas",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-B",
+      "dia": "2026-11-25",
+      "hora": "10:00",
+      "materia": "Ciencias",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-B",
+      "dia": "2026-11-26",
+      "hora": "08:00",
+      "materia": "Matemáticas",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-B",
+      "dia": "2026-11-26",
+      "hora": "10:00",
+      "materia": "Ciencias",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-B",
+      "dia": "2026-11-27",
+      "hora": "08:00",
+      "materia": "Matemáticas",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-B",
+      "dia": "2026-11-27",
+      "hora": "10:00",
+      "materia": "Ciencias",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-B",
+      "dia": "2026-11-28",
+      "hora": "08:00",
+      "materia": "Matemáticas",
+      "estado": "presente",
+      "motivo": null
+    },
+    {
+      "alumno": "EST-B",
+      "dia": "2026-11-28",
+      "hora": "10:00",
+      "materia": "Ciencias",
+      "estado": "presente",
+      "motivo": null
+    }
+  ],
+  "docentes": [
+    {
+      "alumno": "EST-A",
+      "materia": "Matemáticas",
+      "nombre": "Ana Ríos",
+      "atencion": "miércoles, de 15:00 a 16:00, por coordinación"
+    },
+    {
+      "alumno": "EST-B",
+      "materia": "Matemáticas",
+      "nombre": "Ana Ríos",
+      "atencion": "miércoles, de 15:00 a 16:00, por coordinación"
+    },
+    {
+      "alumno": "EST-A",
+      "materia": "Ciencias",
+      "nombre": "Valeria Mendoza",
+      "atencion": "martes, de 14:00 a 15:00, por coordinación"
+    },
+    {
+      "alumno": "EST-A",
+      "materia": "Lengua",
+      "nombre": "Diego Paredes",
+      "atencion": "jueves, de 15:30 a 16:30, por coordinación"
+    },
+    {
+      "alumno": "EST-B",
+      "materia": "Ciencias",
+      "nombre": "Valeria Mendoza",
+      "atencion": "martes, de 14:00 a 15:00, por coordinación"
+    },
+    {
+      "alumno": "EST-B",
+      "materia": "Lengua",
+      "nombre": "Diego Paredes",
+      "atencion": "jueves, de 15:30 a 16:30, por coordinación"
+    }
+  ],
+  "seguimiento": [
+    {
+      "alumno": "EST-A",
+      "dia": "2026-11-28",
+      "observacion": "presentó una propuesta para reutilizar agua en el huerto escolar"
+    },
+    {
+      "alumno": "EST-B",
+      "dia": "2026-11-28",
+      "observacion": "destacó en Ciencias al explicar un experimento sobre el ciclo del agua"
+    }
+  ],
+  "libros": [
+    {
+      "id": "LIB-MAT",
+      "titulo": "Matemáticas en práctica",
+      "edicion": "Edición de demostración"
+    },
+    {
+      "id": "LIB-LEN",
+      "titulo": "Lecturas y palabras",
+      "edicion": "Edición de demostración"
+    },
+    {
+      "id": "LIB-CIE",
+      "titulo": "Ciencias en acción",
+      "edicion": "Edición de demostración"
+    }
+  ],
+  "libros_por_materia": [
+    {
+      "alumno": "EST-A",
+      "materia": "Matemáticas",
+      "libro": "LIB-MAT"
+    },
+    {
+      "alumno": "EST-A",
+      "materia": "Lengua",
+      "libro": "LIB-LEN"
+    },
+    {
+      "alumno": "EST-A",
+      "materia": "Ciencias",
+      "libro": "LIB-CIE"
+    },
+    {
+      "alumno": "EST-B",
+      "materia": "Matemáticas",
+      "libro": "LIB-MAT"
+    },
+    {
+      "alumno": "EST-B",
+      "materia": "Lengua",
+      "libro": "LIB-LEN"
+    },
+    {
+      "alumno": "EST-B",
+      "materia": "Ciencias",
+      "libro": "LIB-CIE"
+    }
+  ],
+  "lecturas_tarea": [
+    {
+      "alumno": "EST-A",
+      "tarea": "Guía de fracciones",
+      "libro": "LIB-MAT",
+      "pagina_desde": 42,
+      "pagina_hasta": 45
+    },
+    {
+      "alumno": "EST-A",
+      "tarea": "Bitácora de lectura",
+      "libro": "LIB-LEN",
+      "pagina_desde": 18,
+      "pagina_hasta": 21
+    },
+    {
+      "alumno": "EST-A",
+      "tarea": "Diagrama del ciclo del agua",
+      "libro": "LIB-CIE",
+      "pagina_desde": 64,
+      "pagina_hasta": 66
+    },
+    {
+      "alumno": "EST-B",
+      "tarea": "Práctica de fracciones",
+      "libro": "LIB-MAT",
+      "pagina_desde": 46,
+      "pagina_hasta": 48
+    },
+    {
+      "alumno": "EST-A",
+      "tarea": "Entrevista sobre el cuidado del agua",
+      "libro": "LIB-LEN",
+      "pagina_desde": 52,
+      "pagina_hasta": 55
+    },
+    {
+      "alumno": "EST-B",
+      "tarea": "Registro de semillas germinadas",
+      "libro": "LIB-CIE",
+      "pagina_desde": 70,
+      "pagina_hasta": 73
+    },
+    {
+      "alumno": "EST-B",
+      "tarea": "Reseña de una leyenda ecuatoriana",
+      "libro": "LIB-LEN",
+      "pagina_desde": 40,
+      "pagina_hasta": 43
+    }
+  ],
+  "temas_evaluados": [
+    {
+      "alumno": "EST-A",
+      "corte": "Corte de noviembre",
+      "materia": "Matemáticas",
+      "actividad": "Fracciones",
+      "tema": "Suma de fracciones con distinto denominador",
+      "libro": "LIB-MAT",
+      "pagina_desde": 42,
+      "pagina_hasta": 45
+    },
+    {
+      "alumno": "EST-B",
+      "corte": "Corte de noviembre",
+      "materia": "Matemáticas",
+      "actividad": "Fracciones",
+      "tema": "Suma de fracciones con distinto denominador",
+      "libro": "LIB-MAT",
+      "pagina_desde": 42,
+      "pagina_hasta": 45
+    },
+    {
+      "alumno": "EST-A",
+      "corte": "Corte de noviembre",
+      "materia": "Matemáticas",
+      "actividad": "Problemas",
+      "tema": "Resolución de problemas con fracciones",
+      "libro": "LIB-MAT",
+      "pagina_desde": 46,
+      "pagina_hasta": 48
+    },
+    {
+      "alumno": "EST-B",
+      "corte": "Corte de noviembre",
+      "materia": "Matemáticas",
+      "actividad": "Problemas",
+      "tema": "Resolución de problemas con fracciones",
+      "libro": "LIB-MAT",
+      "pagina_desde": 46,
+      "pagina_hasta": 48
+    },
+    {
+      "alumno": "EST-A",
+      "corte": "Corte de noviembre",
+      "materia": "Lengua",
+      "actividad": "Lectura",
+      "tema": "Identificación de ideas principales",
+      "libro": "LIB-LEN",
+      "pagina_desde": 18,
+      "pagina_hasta": 21
+    },
+    {
+      "alumno": "EST-B",
+      "corte": "Corte de noviembre",
+      "materia": "Lengua",
+      "actividad": "Lectura",
+      "tema": "Identificación de ideas principales",
+      "libro": "LIB-LEN",
+      "pagina_desde": 18,
+      "pagina_hasta": 21
+    },
+    {
+      "alumno": "EST-A",
+      "corte": "Corte de noviembre",
+      "materia": "Lengua",
+      "actividad": "Exposición",
+      "tema": "Organización de una exposición oral",
+      "libro": "LIB-LEN",
+      "pagina_desde": 35,
+      "pagina_hasta": 36
+    },
+    {
+      "alumno": "EST-B",
+      "corte": "Corte de noviembre",
+      "materia": "Lengua",
+      "actividad": "Exposición",
+      "tema": "Organización de una exposición oral",
+      "libro": "LIB-LEN",
+      "pagina_desde": 35,
+      "pagina_hasta": 36
+    },
+    {
+      "alumno": "EST-A",
+      "corte": "Corte de noviembre",
+      "materia": "Ciencias",
+      "actividad": "Laboratorio",
+      "tema": "Registro de observaciones",
+      "libro": "LIB-CIE",
+      "pagina_desde": 28,
+      "pagina_hasta": 30
+    },
+    {
+      "alumno": "EST-B",
+      "corte": "Corte de noviembre",
+      "materia": "Ciencias",
+      "actividad": "Laboratorio",
+      "tema": "Registro de observaciones",
+      "libro": "LIB-CIE",
+      "pagina_desde": 28,
+      "pagina_hasta": 30
+    },
+    {
+      "alumno": "EST-A",
+      "corte": "Corte de noviembre",
+      "materia": "Ciencias",
+      "actividad": "Proyecto",
+      "tema": "Etapas del ciclo del agua",
+      "libro": "LIB-CIE",
+      "pagina_desde": 64,
+      "pagina_hasta": 66
+    },
+    {
+      "alumno": "EST-B",
+      "corte": "Corte de noviembre",
+      "materia": "Ciencias",
+      "actividad": "Proyecto",
+      "tema": "Etapas del ciclo del agua",
+      "libro": "LIB-CIE",
+      "pagina_desde": 64,
+      "pagina_hasta": 66
+    }
+  ],
+  "temas_de_clase": [
+    {
+      "alumno": "EST-A",
+      "materia": "Ciencias",
+      "tema": "Etapas del ciclo del agua",
+      "publicado": "2026-11-28"
+    },
+    {
+      "alumno": "EST-A",
+      "materia": "Lengua",
+      "tema": "Identificación de ideas principales",
+      "publicado": "2026-11-28"
+    },
+    {
+      "alumno": "EST-A",
+      "materia": "Matemáticas",
+      "tema": "Suma de fracciones con distinto denominador",
+      "publicado": "2026-11-28"
+    },
+    {
+      "alumno": "EST-B",
+      "materia": "Ciencias",
+      "tema": "Cambios de estado del agua",
+      "publicado": "2026-11-28"
+    },
+    {
+      "alumno": "EST-B",
+      "materia": "Lengua",
+      "tema": "Ideas principales y secundarias",
+      "publicado": "2026-11-28"
+    },
+    {
+      "alumno": "EST-B",
+      "materia": "Matemáticas",
+      "tema": "Fracciones equivalentes",
+      "publicado": "2026-11-28"
+    },
+    {
+      "alumno": "EST-A",
+      "materia": "Ciencias",
+      "tema": "Cómo diseñar un sistema de riego con agua reutilizada",
+      "publicado": "2026-11-28"
+    },
+    {
+      "alumno": "EST-A",
+      "materia": "Lengua",
+      "tema": "Cómo entrevistar y verificar testimonios",
+      "publicado": "2026-11-28"
+    },
+    {
+      "alumno": "EST-B",
+      "materia": "Ciencias",
+      "tema": "Germinación y registro de observaciones",
+      "publicado": "2026-11-28"
+    },
+    {
+      "alumno": "EST-B",
+      "materia": "Lengua",
+      "tema": "Leyendas ecuatorianas y reseñas",
+      "publicado": "2026-11-28"
+    }
+  ]
+}
