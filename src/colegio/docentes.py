@@ -1,6 +1,8 @@
 """Fichas profesionales para docentes asignados al alumno de la consulta."""
 
 import re
+from threading import Lock
+from time import monotonic
 from aprendizaje import normalizar
 
 
@@ -98,3 +100,62 @@ def consultar_docentes(db, alumno, nombre_alumno, pregunta, materia):
         lineas.append('Su ficha de formación y trayectoria aún está pendiente de publicación.')
     lineas.append(f'📅 *Atención a familias* · {atencion}.')
     return '\n\n'.join(lineas)
+
+# Solo se publican los perfiles profesionales ficticios del directorio de la demo.
+PERFILES = {
+    "Ana Ríos": "ana-rios",
+    "Diego Paredes": "diego-paredes",
+    "Valeria Mendoza": "valeria-mendoza",
+}
+REPO = "lacedeno11/edutech26-t2-jadai"
+
+
+_pendientes = {}
+_lock = Lock()
+
+
+def materia_pendiente(clave, pregunta):
+    """Solo la siguiente respuesta breve del mismo chat puede completar la ficha."""
+    with _lock:
+        hasta = _pendientes.pop(clave, 0)
+    return (hasta > monotonic() and len(pregunta.split()) <= 4
+            and materia_solicitada(pregunta) is not None)
+
+
+def pedir_materia(clave):
+    with _lock:
+        ahora = monotonic()
+        for k in list(_pendientes):
+            if _pendientes[k] <= ahora:
+                del _pendientes[k]
+        if len(_pendientes) >= 256:
+            del _pendientes[next(iter(_pendientes))]
+        _pendientes[clave] = ahora + 180
+
+
+def perfil_para_whatsapp(db, alumno, pregunta):
+    """Devuelve una ficha individual, una aclaración, o None para el flujo habitual."""
+    asignados = db.execute("SELECT nombre, materia FROM docentes WHERE alumno=? ORDER BY materia",
+                           (alumno,)).fetchall()
+    palabras = set(re.findall(r"\w+", pregunta))
+    mencionados = [(n, m) for n, m in asignados if palabras.intersection(normalizar(n).split())]
+    pide_docente = re.search(
+        r"\b(profe(?:sor(?:a|es|as)?|s)?|maestr[oa]s?|docentes?|quien (?:le )?(?:ensena|da)|"
+        r"quien dicta|perfil profesional|ficha docente)\b", pregunta)
+    if not mencionados and not pide_docente:
+        return None
+    materia = materia_solicitada(pregunta)
+    candidatos = [(n, m) for n, m in (mencionados or asignados) if not materia or m == materia]
+    if len(candidatos) != 1:
+        if not mencionados and palabras.intersection({"todos", "todas", "quienes", "profesores", "docentes"}):
+            return {"texto": consultar_docentes(db, alumno, "tu familia", "quienes son todos sus profesores", None)}
+        opciones = ", ".join(m for _, m in asignados)
+        return {"aclarar": bool(asignados), "texto": f"¿De qué docente quieres la ficha? Puedes decirme el nombre o la materia: {opciones}."}
+    nombre, materia = candidatos[0]
+    ficha = consultar_docentes(db, alumno, "tu estudiante", "quien es " + normalizar(nombre), materia)
+    slug = PERFILES.get(nombre)
+    if not ficha or not slug:
+        return {"texto": ficha or "Coordinación puede confirmar la ficha de ese docente."}
+    return {"docente": nombre, "materia": materia, "ficha": ficha,
+            "perfil": f"https://github.com/{REPO}/blob/main/data/docentes/{slug}.md",
+            "imagen": f"https://raw.githubusercontent.com/{REPO}/main/data/docentes/{slug}.jpg"}

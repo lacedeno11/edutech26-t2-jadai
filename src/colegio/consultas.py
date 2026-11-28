@@ -5,7 +5,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 import json, os, re, sqlite3, hmac
 from inicializar import firmar
 from boletin import resumen
-from docentes import consultar_docentes
+from docentes import consultar_docentes, perfil_para_whatsapp, materia_pendiente, pedir_materia
 from aprendizaje import (
     consultar_lecturas, consultar_libros, detallar_tarea, materia_solicitada,
     consultar_temas_de_clase, normalizar, recomendar_refuerzo,
@@ -35,7 +35,7 @@ FUENTES = ("notas", "promedio", "asistencia hoy", "asistencia ayer",
            "temas para reforzar", "quienes son todos sus profesores", "resumen de la semana")
 
 
-def respuesta(db,id,nombre,q,hoy,representante=None, *, whatsapp=False):
+def respuesta(db,id,nombre,q,hoy,representante=None, *, whatsapp=False, salida=None):
     pregunta = q
     q=normalizar(q)
     otro=db.execute('SELECT nombre FROM alumnos WHERE id<>?',(id,)).fetchall()
@@ -44,6 +44,26 @@ def respuesta(db,id,nombre,q,hoy,representante=None, *, whatsapp=False):
     if re.fullmatch(r"(?:hola|buenos dias|buenas tardes|buenas noches|buenas|menu)(?:[,!¡. ]*hola)?[!¡?. ]*", q.strip(" ¡!¿?")):
         return menu(representante, nombre)
     if whatsapp and pregunta.strip() and len(pregunta) <= 2000:
+        chat = (salida["telefonoColegio"], firmar(salida["destinatario"])) if salida else None
+        consulta_docente = "profe de " + q if chat and materia_pendiente(chat, q) else q
+        perfil = perfil_para_whatsapp(db, id, consulta_docente)
+        if perfil:
+            if perfil.get("aclarar") and chat:
+                pedir_materia(chat)
+            if "texto" in perfil:
+                return perfil["texto"]
+            pide_redes = re.search(r"\b(redes|instagram|linkedin|facebook|huella|portafolio)\b", q)
+            if pide_redes:
+                descripcion = "El colegio publica su trayectoria y proyectos en la ficha profesional de la demo. No hay redes personales verificadas en el directorio."
+            else:
+                descripcion = luna.responder(consulta_docente, hoy, {"ficha profesional": perfil["ficha"]})
+                if not descripcion:
+                    descripcion = perfil["ficha"]
+            if salida is not None:
+                salida["imagenDocente"] = perfil["imagen"]
+            return (f'*{perfil["docente"]} · {perfil["materia"]}*\n'
+                    f'{descripcion[:650]}\n\nPerfil profesional: {perfil["perfil"]}\n'
+                    'Docente ficticio · retrato ilustrado.')
         registros = {tema: resolver(db, id, "El estudiante", tema, hoy) for tema in FUENTES}
         # Eliminar el nombre del alumno de la pregunta antes de enviarla al modelo.
         pregunta_modelo = re.sub(r"\b" + re.escape(normalizar(nombre)) + r"\b",
@@ -166,7 +186,7 @@ class API(BaseHTTPRequestHandler):
                 result={'telefonoColegio':canal,'destinatario':num,'autorizado':bool(row)}
                 if self.path.endswith('/vinculo'):
                     result['mediaId']=data.get('mediaId') if row else None
-                else: result['texto']=respuesta(db,row[0],row[1],q,datetime.now(ZONA).date(),row[2],whatsapp=True) if row else 'Este número no está vinculado. Consulta con el colegio para activar el acceso.'
+                else: result['texto']=respuesta(db,row[0],row[1],q,datetime.now(ZONA).date(),row[2],whatsapp=True,salida=result) if row else 'Este número no está vinculado. Consulta con el colegio para activar el acceso.'
         except (KeyError,TypeError,ValueError):return self.send_error(400)
         body=json.dumps(result,ensure_ascii=False).encode();self.send_response(200);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
 if __name__=='__main__':ThreadingHTTPServer(('0.0.0.0',5695),API).serve_forever()

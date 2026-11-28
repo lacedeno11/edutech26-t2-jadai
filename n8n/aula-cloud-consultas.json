@@ -192,7 +192,7 @@
     },
     {
       "parameters": {
-        "jsCode": "return $input.all().map(({json},i)=>({json:{telefonoColegio:json.telefonoColegio,destinatario:json.destinatario,texto:json.texto},pairedItem:{item:i}}));"
+        "jsCode": "return $input.all().map(({json},i)=>({json:{telefonoColegio:json.telefonoColegio,destinatario:json.destinatario,texto:json.texto,imagenDocente:json.imagenDocente || ''},pairedItem:{item:i}}));"
       },
       "id": "3d727829-fb8f-4e5e-ba01-149d38af57fe",
       "name": "Respuesta para proyectar",
@@ -310,6 +310,76 @@
           "timeout": 5000
         }
       }
+    },
+    {
+      "id": "068b3b66-7230-4e6a-88f6-ec5f478f457c",
+      "name": "¿Hay retrato docente?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "30da9edd-82f4-465d-a33c-921d040d4e4a",
+              "leftValue": "={{ $json.imagenDocente }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        1990,
+        90
+      ]
+    },
+    {
+      "id": "112fe574-d2ef-49bd-8b27-7029021fe556",
+      "name": "Enviar ficha docente con retrato",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "={{ $json.telefonoColegio }}",
+        "recipientPhoneNumber": "={{ $json.destinatario }}",
+        "additionalFields": {
+          "mediaCaption": "={{ $json.texto }}"
+        },
+        "messageType": "image",
+        "mediaPath": "useMediaLink",
+        "mediaLink": "={{ $json.imagenDocente }}"
+      },
+      "position": [
+        2220,
+        110
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "bac9d259-9d6a-442f-b1d7-17cb1a13029a",
+      "name": "Recuperar ficha en texto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "return {json: $('Respuesta para proyectar').item.json};"
+      },
+      "position": [
+        2460,
+        220
+      ]
     }
   ],
   "connections": {
@@ -404,7 +474,7 @@
       "main": [
         [
           {
-            "node": "Responder al mismo chat",
+            "node": "¿Hay retrato docente?",
             "type": "main",
             "index": 0
           }
@@ -509,6 +579,53 @@
         [
           {
             "node": "Respuesta para proyectar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Hay retrato docente?": {
+      "main": [
+        [
+          {
+            "node": "Enviar ficha docente con retrato",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder al mismo chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar ficha docente con retrato": {
+      "main": [
+        [
+          {
+            "node": "Medir envío del audio",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Recuperar ficha en texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recuperar ficha en texto": {
+      "main": [
+        [
+          {
+            "node": "Responder al mismo chat",
             "type": "main",
             "index": 0
           }
