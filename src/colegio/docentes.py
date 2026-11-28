@@ -3,7 +3,7 @@
 import re
 from threading import Lock
 from time import monotonic
-from aprendizaje import normalizar
+from aprendizaje import materia_solicitada, normalizar
 
 
 def agregar_fichas_de_muestra(db):
