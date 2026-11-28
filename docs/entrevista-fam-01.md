@@ -16,3 +16,19 @@ Una representante contó al equipo cómo consulta la información escolar de sus
 **Decisión para la demo.** Mostrar las calificaciones de un estudiante agrupadas por materia y período, y permitir una pregunta de seguimiento en el mismo chat.
 
 **Alcance.** La entrevista recoge la experiencia de una familia y su reacción al concepto. La participante no dio una duración numérica para la consulta. También señaló que algunas tareas se califican o se comunican días después. Un aviso por WhatsApp depende de que el colegio haya registrado la nota. Queda pendiente medir tiempos y probar el flujo con usuarios. El equipo conserva la transcripción automática de Fathom en su archivo privado.
+
+## Preguntas y respuestas
+
+Las preguntas y respuestas se resumen a partir de la transcripción automática.
+
+| Pregunta | Respuesta de la madre |
+| --- | --- |
+| ¿Cuántos hijos tiene y qué edad tienen? ¿Cuántos están en la escuela? | En la presentación dio su propia edad. Al repreguntarle, dijo que tiene dos hijos en el colegio, uno en noveno y otro en décimo. Quedaron sin precisar las edades de sus hijos. |
+| ¿Cómo se entera de las calificaciones y las faltas? | Consulta Runachay para ver notas, asistencia y tareas, tanto las calificadas en clase como las entregadas en archivo. |
+| ¿Cuánto tarda en encontrar esa información? | Explicó que las notas de una materia aparecen por separado y tiene que buscarlas por partes. No estimó un tiempo. |
+| ¿Qué le preocupa más de la educación de sus hijos? | Agradece los avisos de notas bajas. También quiere que sus hijos investiguen, comprendan los temas y los expliquen con sus propias palabras. |
+| ¿Qué tan útil es el WhatsApp del curso y cuánto lo revisa? | El grupo del docente sirve para leer avisos. En el de familias pueden conversar. Le gustaría que los estudiantes también recibieran la información. No indicó con qué frecuencia lo revisa. |
+| ¿Envían las notas por privado o comparten una hoja con las de todo el curso? | Dijo que las calificaciones se comunican por la plataforma escolar. |
+| Al presentarle el asistente, ¿qué le pareció la propuesta? | Valoró que docente, familia y estudiante pudieran estar al tanto y que un aviso temprano le diera tiempo para hablar con sus hijos. Señaló que algunas tareas tardan días en calificarse o comunicarse. |
+
+[Segunda entrevista con una madre de familia](entrevista-fam-03.md)
