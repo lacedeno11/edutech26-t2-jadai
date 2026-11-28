@@ -95,10 +95,35 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { perfil: $(\"Audio web\").first().json.body.perfil, pregunta: $json.pregunta } }}",
+        "jsonBody": "={{ { perfil: $(\"Audio web\").first().json.body.perfil, sesion: $(\"Audio web\").first().json.body.sesion, pregunta: $json.pregunta } }}",
         "options": {
           "timeout": 10000
         }
+      }
+    },
+    {
+      "id": "9bfa20d1-2107-4fb5-a701-da10397b9121",
+      "name": "Mostrar transcripción",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        224
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "transcripcion",
+              "name": "transcripcion",
+              "value": "={{ $('Transcribir nota de voz').first().json.pregunta }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
       }
     }
   ],
@@ -135,10 +160,20 @@
           }
         ]
       ]
+    },
+    "Consultar pregunta de voz": {
+      "main": [
+        [
+          {
+            "node": "Mostrar transcripción",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "settings": {
-    "executionOrder": "v1",
-    "availableInMCP": true
+    "executionOrder": "v1"
   }
 }

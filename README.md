@@ -89,7 +89,7 @@ sequenceDiagram
     Meta-->>Padre: Entrega el mensaje
 ```
 
-El texto entra directamente a la API escolar. Allí se valida el vínculo y la consulta antes de leer los registros. Un número sin vínculo recibe instrucciones para activarlo. La transcripción corre en AWS con **faster-whisper Tiny** y reintenta con **Base** cuando la primera lectura carece de vocabulario reconocido por el bot. Para WhatsApp, el servicio consulta SQLite por alumno vinculado y usa GPT-6 Luna con prioridad rápida para redactar la respuesta. Si el modelo no responde a tiempo, la consulta usa el componente local. La demo web conserva su respuesta local. [Flujo de WhatsApp](n8n/aula-cloud-consultas.json) · [Flujo web](n8n/demo-web.json) · [Código de transcripción](src/transcribir_audio.py)
+El texto entra directamente a la API escolar. Allí se valida el vínculo y la consulta antes de leer los registros. Un número sin vínculo recibe instrucciones para activarlo. La transcripción corre en AWS con **faster-whisper Tiny** y reintenta con **Base** cuando la primera lectura carece de vocabulario reconocido por el bot. Para WhatsApp, el servicio consulta SQLite por alumno vinculado y usa GPT-6 Luna con prioridad rápida para redactar la respuesta. Si el modelo no responde a tiempo, la consulta usa el componente local. La demo web utiliza el mismo servicio conversacional para los perfiles ficticios, incluida la ficha docente y la agenda de prueba. [Flujo de WhatsApp](n8n/aula-cloud-consultas.json) · [Flujo web](n8n/demo-web.json) · [Código de transcripción](src/transcribir_audio.py)
 
 ### Prueba por WhatsApp y tiempos de respuesta
 
@@ -159,13 +159,33 @@ Por ejemplo, una tarea de fracciones guarda la fecha de asignación y la fecha d
 
 La interfaz simula la conversación de WhatsApp. Los mensajes pasan por el flujo [demo-web.json](n8n/demo-web.json), que consulta un servicio escolar y su base SQLite de prueba en AWS. El audio pasa por el servicio de transcripción antes de consultar la misma base. El reconocimiento y las respuestas pueden fallar o no entender una pregunta. La entrega real por WhatsApp usa un flujo independiente.
 
-### Ejecutar y probar
+### Desplegar y probar desde cero con Docker Compose
 
-Para probar la web publicada basta un navegador con conexión. Para grabar, permite el micrófono, pulsa el botón para comenzar y vuelve a pulsarlo para enviar. Para revisar la interfaz local abre `track2/demo-web/index.html` mediante un servidor HTTP, por ejemplo `python3 -m http.server 8000` desde la raíz, y visita `/track2/demo-web/`. La interfaz local usa los endpoints publicados de n8n.
+Requisitos: Docker Desktop o Docker Engine con Docker Compose, conexión a internet y una clave de OpenAI con acceso al modelo configurado. La primera compilación descarga las imágenes y los modelos de voz faster-whisper Tiny y Base. El tamaño de la descarga es de varios gigabytes y puede tardar según la conexión.
 
-Para replicar el backend importa `n8n/demo-web.json`, configura una credencial `httpHeaderAuth` con `Authorization: Bearer <ASR_BEARER>`, ajusta las URL de los servicios y publica el flujo. Los servicios necesitan la base inicializada por `src/colegio/inicializar.py`, `ASR_BEARER` y el servicio de transcripción descrito en `deploy/demo/`. El archivo de datos sintéticos se describe en [data/README.md](data/README.md). La exportación omite credenciales y se deben configurar antes de activar el flujo.
+1. Descarga o clona el repositorio y entra a su carpeta.
 
-La experiencia web permite ensayar con familias ficticias. Para la presentación en WhatsApp, la línea del representante debe estar vinculada en la base de prueba.
+   ```bash
+   git clone https://github.com/lacedeno11/edutech26-t2-jadai.git
+   cd edutech26-t2-jadai
+   cp .env.example .env
+   ```
+
+2. Edita `.env` y coloca tu clave en `OPENAI_API_KEY`. El modelo predeterminado del Compose es `gpt-4.1-mini`; puedes cambiar `OPENAI_MODEL` por otro modelo de Responses API disponible en tu cuenta. Las peticiones a OpenAI pueden generar cargos según tu cuenta. La clave queda en tu entorno local y el archivo `.env` está excluido de Git.
+3. Inicia los servicios:
+
+   ```bash
+   docker compose up --build -d
+   docker compose logs -f
+   ```
+
+4. Abre **http://localhost:8080**, elige a Jaime o Martín y escribe una consulta. Para enviar audio, concede permiso al micrófono, pulsa el botón para comenzar y vuelve a pulsarlo para enviar. Prueba «¿Quién es Diego Paredes?» y después «quiero una cita».
+5. Para detener los contenedores ejecuta `docker compose down`. Los volúmenes conservan la base ficticia, la agenda y la configuración de n8n. Para reiniciarlos desde cero, usa `docker compose down -v`.
+
+La web local envía texto y audio a n8n. El flujo se importa y publica al iniciar, consulta la base SQLite sintética y transcribe audio localmente con los modelos incluidos en la imagen. La API escolar utiliza la clave de OpenAI para redactar respuestas con datos del perfil. Si la API falla o supera el tiempo de espera, responde con la lógica local. La web usa `localhost` para acceso y micrófono en el mismo equipo. El puerto se puede cambiar con `DEMO_PORT`.
+
+Para revisar el flujo publicado en n8n Cloud, consulta [demo-web.json](n8n/demo-web.json). La exportación no contiene credenciales. El servicio escolar y la agenda local funcionan con datos ficticios y sin conexión a Meta.
+
 
 ## Próximos módulos
 

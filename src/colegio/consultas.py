@@ -187,7 +187,15 @@ class API(BaseHTTPRequestHandler):
                     row = db.execute('SELECT nombre FROM alumnos WHERE id=?', (alumno,)).fetchone()
                     if not row:
                         return self.send_error(404)
-                    result = {'texto': respuesta(db, alumno, row[0], pregunta, datetime.now(ZONA).date())}
+                    sesion = data.get('sesion', '')
+                    if not isinstance(sesion, str) or not re.fullmatch(r'[a-zA-Z0-9-]{1,80}', sesion):
+                        sesion = None
+                    contexto = {'telefonoColegio': 'demo-web', 'destinatario': sesion} if sesion else None
+                    texto = respuesta(db, alumno, row[0], pregunta, datetime.now(ZONA).date(),
+                                      whatsapp=True, salida=contexto)
+                    result = {'texto': texto}
+                    if contexto and contexto.get('imagenDocente'):
+                        result['imagenDocente'] = contexto['imagenDocente']
                 body = json.dumps(result, ensure_ascii=False).encode()
                 self.send_response(200)
                 self.send_header('Content-Type', 'application/json')

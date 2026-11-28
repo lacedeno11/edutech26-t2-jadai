@@ -22,7 +22,8 @@ def responder(pregunta, hoy, registros):
     try:
         clave = os.getenv("OPENAI_API_KEY") or Path("/db/.aula-openai").read_text().strip()
         payload = {
-            "model": "gpt-6-luna", "service_tier": "priority", "store": False,
+            "model": os.getenv("OPENAI_MODEL", "gpt-6-luna"),
+            "service_tier": os.getenv("OPENAI_SERVICE_TIER", "priority"), "store": False,
             "max_output_tokens": 300,
             "instructions": INSTRUCCIONES,
             "input": json.dumps({"pregunta": pregunta[:2000], "hoy": hoy.isoformat(),

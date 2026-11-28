@@ -1,0 +1,195 @@
+{
+  "name": "Aula JADAI · Demo web",
+  "nodes": [
+    {
+      "id": "293a2b12-87ed-47ce-9285-6484c6c8fd71",
+      "name": "Mensaje web",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "jadai-demo-texto",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "webhookId": "f2485177-1f3f-45e0-8eb1-2377b363e6e6"
+    },
+    {
+      "id": "bcb9af10-bcb3-4507-a7d2-fbb3b65f5b3b",
+      "name": "Consultar base escolar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://escolar:5695/escolar/demo",
+        "authentication": "none",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {
+          "timeout": 10000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ \"Bearer \" + $env.ASR_BEARER }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "30e4660d-591f-4950-97f6-f454f3ca3039",
+      "name": "Audio web",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        224
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "jadai-demo-audio",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "webhookId": "18acc858-4da9-4f74-9ba2-3db5b8e73dca"
+    },
+    {
+      "id": "090f21b7-57ee-446d-acb7-79ff6ec1d86f",
+      "name": "Transcribir nota de voz",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        224,
+        224
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://voz:5686/transcribir",
+        "authentication": "none",
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "61ae8031-c1bd-4992-a352-72d72685ad50",
+      "name": "Consultar pregunta de voz",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        448,
+        224
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://escolar:5695/escolar/demo",
+        "authentication": "none",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { perfil: $(\"Audio web\").first().json.body.perfil, sesion: $(\"Audio web\").first().json.body.sesion, pregunta: $json.pregunta } }}",
+        "options": {
+          "timeout": 10000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ \"Bearer \" + $env.ASR_BEARER }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "9bfa20d1-2107-4fb5-a701-da10397b9121",
+      "name": "Mostrar transcripción",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        224
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "transcripcion",
+              "name": "transcripcion",
+              "value": "={{ $('Transcribir nota de voz').first().json.pregunta }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Mensaje web": {
+      "main": [
+        [
+          {
+            "node": "Consultar base escolar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audio web": {
+      "main": [
+        [
+          {
+            "node": "Transcribir nota de voz",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribir nota de voz": {
+      "main": [
+        [
+          {
+            "node": "Consultar pregunta de voz",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar pregunta de voz": {
+      "main": [
+        [
+          {
+            "node": "Mostrar transcripción",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "id": "aulademoweb00001"
+}
